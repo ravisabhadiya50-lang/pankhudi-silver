@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pankhudi Silver Jewellery – Luxury Silver Collection</title>
+  <meta name="description" content="Discover premium handcrafted silver jewellery at Pankhudi Silver. Shop rings, bracelets, necklaces, earrings and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       CSS VARIABLES & RESET
+    ============================ */
+    :root {
+      --silver: #C0C0C0;
+      --silver-light: #E8E8E8;
+      --silver-deep: #9E9E9E;
+      --white: #FAFAF9;
+      --off-white: #F5F3F0;
+      --warm-white: #FFFCF8;
+      --blush: #F2E8E4;
+      --blush-deep: #E8D5CC;
+      --sage: #E4EAE2;
+      --charcoal: #2C2C2C;
+      --charcoal-light: #4A4A4A;
+      --gold-accent: #C9A96E;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Jost', sans-serif;
+      --nav-h: 72px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+
+    /* ============================
+       PAGES
+    ============================ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ============================
+       NAV
+    ============================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(250,250,249,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,192,192,0.2);
+      display: flex; align-items: center;
+      padding: 0 5%;
+      transition: box-shadow var(--transition);
+    }
+    .nav.scrolled { box-shadow: 0 2px 30px rgba(0,0,0,0.06); }
+
+    .nav-logo {
+      flex: 1;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+    }
+    .nav-logo-main {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--charcoal); line-height: 1;
+    }
+    .nav-logo-sub {
+      font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--silver-deep); margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+    }
+    .nav-links a {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--charcoal-light); font-weight: 500;
+      position: relative; padding-bottom: 3px;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold-accent);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-icons {
+      display: flex; align-items: center; gap: 1.2rem; margin-left: 2rem;
+    }
+    .nav-icon-btn {
+      position: relative; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      transition: background var(--transition);
+    }
+    .nav-icon-btn:hover { background: var(--blush); }
+    .nav-icon-btn svg { width: 18px; height: 18px; stroke: var(--charcoal); fill: none; }
+    .badge {
+      position: absolute; top: 2px; right: 2px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold-accent); color: #fff;
+      font-size: 0.55rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 1.5px; background: var(--charcoal); transition: var(--transition); display: block; }
+
+    /* ============================
+       HERO SLIDER
+    ============================ */
+    .hero {
+      margin-top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      min-height: 560px;
+      position: relative; overflow: hidden;
+    }
+
+    .slide {
+      position: absolute; inset: 0;
+      opacity: 0; transition: opacity 1s ease;
+      display: flex; align-items: center;
+    }
+    .slide.active { opacity: 1; z-index: 2; }
+
+    .slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+    .slide-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(250,250,249,0.92) 0%, rgba(250,250,249,0.6) 45%, transparent 70%);
+    }
+
+    /* Slide backgrounds using CSS gradients as placeholders */
+    .slide-1 .slide-bg { background: linear-gradient(135deg, #f0e6dc 0%, #d4c5b9 50%, #c9b8ad 100%); }
+    .slide-2 .slide-bg { background: linear-gradient(135deg, #e4eae2 0%, #c5d4c0 50%, #b8c9b3 100%); }
+    .slide-3 .slide-bg { background: linear-gradient(135deg, #e8e4f0 0%, #c9c0d4 50%, #bdb3c9 100%); }
+    .slide-4 .slide-bg { background: linear-gradient(135deg, #f0ece4 0%, #d4cfc5 50%, #c9c3b8 100%); }
+
+    /* Jewelry mockup shapes in slides */
+    .slide-jewel {
+      position: absolute; right: 12%; top: 50%; transform: translateY(-50%);
+      width: 340px; height: 340px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .jewel-circle {
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: 1px solid rgba(192,192,192,0.4);
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px);
+      animation: floatJewel 4s ease-in-out infinite;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .jewel-inner {
+      font-size: 7rem;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12));
+    }
+    @keyframes floatJewel {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    .slide-content {
+      position: relative; z-index: 3;
+      padding: 0 8%;
+      max-width: 560px;
+    }
+    .slide-tag {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-accent); font-weight: 600;
+      margin-bottom: 1rem;
+      opacity: 0; transform: translateY(20px);
+      animation: slideUp 0.7s 0.3s forwards;
+    }
+    .slide.active .slide-tag { animation: slideUp 0.7s 0.3s forwards; }
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400;
+      line-height: 1.15; color: var(--charcoal);
+      margin-bottom: 1.2rem;
+      opacity: 0; transform: translateY(20px);
+      animation: slideUp 0.7s 0.5s forwards;
+    }
+    .slide-desc {
+      font-size: 0.88rem; color: var(--charcoal-light); line-height: 1.8;
+      margin-bottom: 2rem;
+      opacity: 0; transform: translateY(20px);
+      animation: slideUp 0.7s 0.7s forwards;
+    }
+    .slide-cta {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 0.9rem 2.2rem;
+      background: var(--charcoal);
+      color: #fff; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+      transition: var(--transition);
+      opacity: 0; transform: translateY(20px);
+      animation: slideUp 0.7s 0.9s forwards;
+    }
+    .slide-cta:hover { background: var(--gold-accent); }
+    .slide-cta svg { width: 14px; height: 14px; stroke: #fff; fill: none; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slider-dots {
+      position: absolute; bottom: 2rem; left: 8%; z-index: 5;
+      display: flex; gap: 0.5rem;
+    }
+    .dot {
+      width: 24px; height: 2px; background: rgba(44,44,44,0.25);
+      cursor: pointer; transition: var(--transition);
+    }
+    .dot.active { background: var(--gold-accent); width: 40px; }
+
+    .slider-arrows {
+      position: absolute; right: 5%; bottom: 50%; transform: translateY(50%);
+      z-index: 5; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .arrow-btn {
+      width: 40px; height: 40px; border: 1px solid rgba(44,44,44,0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); background: rgba(255,255,255,0.6);
+    }
+    .arrow-btn:hover { background: var(--charcoal); }
+    .arrow-btn:hover svg { stroke: #fff; }
+    .arrow-btn svg { width: 16px; height: 16px; stroke: var(--charcoal); fill: none; }
+
+    /* ============================
+       SECTION COMMONS
+    ============================ */
+    .section { padding: 6rem 5%; }
+    .section-alt { background: var(--off-white); }
+    .section-blush { background: var(--blush); }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-accent); font-weight: 600; margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400;
+      color: var(--charcoal); line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 0.85rem; color: var(--charcoal-light); margin-top: 0.8rem; line-height: 1.8;
+    }
+
+    /* ============================
+       CATEGORIES
+    ============================ */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+    .cat-card {
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      padding: 1.8rem 1rem;
+      border: 1px solid rgba(192,192,192,0.25);
+      background: var(--white);
+      cursor: pointer; transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--blush), var(--sage));
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card:hover { border-color: var(--blush-deep); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .cat-card.active { border-color: var(--gold-accent); background: var(--blush); }
+
+    .cat-icon {
+      position: relative; z-index: 1;
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .cat-card:hover .cat-icon { background: #fff; transform: scale(1.08); }
+    .cat-name {
+      position: relative; z-index: 1;
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 600; color: var(--charcoal);
+    }
+    .cat-count {
+      position: relative; z-index: 1;
+      font-size: 0.65rem; color: var(--silver-deep);
+    }
+
+    /* ============================
+       PRODUCTS
+    ============================ */
+    .product-card {
+      position: relative; cursor: pointer;
+      overflow: hidden;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .product-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+    .product-img-wrap {
+      position: relative; overflow: hidden;
+      background: var(--off-white);
+    }
+    .product-img-wrap img,
+    .product-card-image,
+    .carousel-card-image {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-img-placeholder {
+      width: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; background: var(--off-white);
+      transition: transform 0.6s ease;
+      min-height: 260px;
+    }
+    .product-card:hover .product-img-placeholder { transform: scale(1.06); }
+
+    .product-actions {
+      position: absolute; top: 0.8rem; right: 0.8rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      opacity: 0; transform: translateX(12px);
+      transition: var(--transition);
+    }
+    .product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+    .action-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(192,192,192,0.3);
+      transition: var(--transition);
+    }
+    .action-btn:hover { background: var(--charcoal); }
+    .action-btn:hover svg { stroke: #fff; }
+    .action-btn svg { width: 15px; height: 15px; stroke: var(--charcoal); fill: none; }
+    .action-btn.wishlisted svg { fill: #e88; stroke: #e88; }
+
+    .product-badge {
+      position: absolute; top: 0.8rem; left: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+    }
+    .badge-new { background: var(--charcoal); color: #fff; }
+    .badge-sale { background: var(--gold-accent); color: #fff; }
+    .badge-soon { background: var(--blush-deep); color: var(--charcoal); }
+
+    .product-info { padding: 1rem 0.2rem 0.5rem; }
+    .product-name {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 0.3rem; line-height: 1.3;
+    }
+    .product-meta { font-size: 0.72rem; color: var(--silver-deep); margin-bottom: 0.6rem; }
+    .product-price {
+      display: flex; align-items: baseline; gap: 0.6rem;
+    }
+    .price-current { font-size: 1rem; font-weight: 600; color: var(--charcoal); }
+    .price-original { font-size: 0.82rem; color: var(--silver-deep); text-decoration: line-through; }
+    .price-discount { font-size: 0.7rem; color: #7ab88a; font-weight: 600; }
+
+    .product-stock { margin-bottom: 0.6rem; }
+    .stock-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.25rem 0.5rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .stock-badge.in-stock { background: #e6f7ea; color: #2c6e3f; }
+    .stock-badge.out-of-stock { background: #fdecea; color: #a31b1b; }
+
+    .add-cart-btn {
+      width: 100%; padding: 0.7rem;
+      margin-top: 0.8rem;
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+      border: 1px solid var(--charcoal); color: var(--charcoal);
+      background: transparent;
+      transition: var(--transition);
+      opacity: 0; transform: translateY(6px);
+    }
+    .product-card:hover .add-cart-btn { opacity: 1; transform: translateY(0); }
+    .add-cart-btn:hover { background: var(--charcoal); color: #fff; }
+    .add-cart-btn.disabled {
+      border-color: rgba(128,128,128,0.4);
+      color: rgba(128,128,128,0.9);
+      cursor: not-allowed;
+      background: rgba(0,0,0,0.03);
+    }
+    .add-cart-btn.disabled:hover { background: rgba(0,0,0,0.03); color: rgba(128,128,128,0.9); }
+
+    /* ============================
+       BEST SELLERS CAROUSEL
+    ============================ */
+    .carousel-wrap { overflow: hidden; position: relative; }
+    .carousel-track {
+      display: flex; gap: 1.2rem;
+      animation: infiniteScroll 30s linear infinite;
+      width: max-content;
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+
+    @keyframes infiniteScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .carousel-card {
+      flex-shrink: 0;
+      position: relative; cursor: pointer; overflow: hidden;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .carousel-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+    .carousel-card.rect { width: 240px; }
+    .carousel-card.sq-lg { width: 180px; }
+    .carousel-card.sq-sm { width: 200px; }
+
+    .carousel-card .product-img-placeholder { font-size: 3rem; }
+    .carousel-card.rect .product-img-placeholder { height: 300px; }
+    .carousel-card.sq-lg .product-img-placeholder { height: 180px; }
+    .carousel-card.sq-sm .product-img-placeholder { height: 200px; }
+
+    .carousel-fade-left, .carousel-fade-right {
+      position: absolute; top: 0; bottom: 0; width: 80px; z-index: 3; pointer-events: none;
+    }
+    .carousel-fade-left { left: 0; background: linear-gradient(to right, var(--white), transparent); }
+    .carousel-fade-right { right: 0; background: linear-gradient(to left, var(--white), transparent); }
+
+    /* ============================
+       DISCOUNT BANNER
+    ============================ */
+    .discount-banner {
+      background: var(--charcoal);
+      padding: 5rem 5%;
+      position: relative; overflow: hidden;
+    }
+    .discount-banner::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 60px solid rgba(201,169,110,0.12);
+    }
+    .discount-banner::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 10%;
+      width: 200px; height: 200px; border-radius: 50%;
+      border: 40px solid rgba(255,255,255,0.05);
+    }
+    .discount-inner {
+      max-width: 700px; margin: 0 auto; text-align: center; position: relative; z-index: 2;
+    }
+    .discount-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold-accent); margin-bottom: 1rem; font-weight: 600;
+    }
+    .discount-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400;
+      color: #fff; line-height: 1.2; margin-bottom: 0.8rem;
+    }
+    .discount-title em { font-style: italic; color: var(--gold-accent); }
+    .discount-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem; line-height: 1.8; }
+    .discount-pills {
+      display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .pill {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(201,169,110,0.4);
+      color: var(--gold-accent); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .discount-cta {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 0.9rem 2.5rem;
+      background: var(--gold-accent); color: #fff;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      transition: var(--transition);
+    }
+    .discount-cta:hover { background: #b8924a; }
+
+    /* ============================
+       NEW ARRIVALS
+    ============================ */
+    .arrivals-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .arrival-card {
+      position: relative; overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(192,192,192,0.2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .arrival-card:hover { transform: translateY(-6px); box-shadow: 0 20px 56px rgba(0,0,0,0.1); }
+    .arrival-img { height: 260px; background: var(--off-white); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .arrival-info { padding: 1.2rem; }
+    .arrival-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .arrival-tag {
+      display: inline-block; padding: 0.2rem 0.5rem;
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .tag-new { background: var(--sage); color: #3a5c34; }
+    .tag-soon { background: var(--blush); color: #7a3a28; }
+    .arrival-price { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .notify-btn {
+      width: 100%; padding: 0.65rem;
+      border: 1px solid var(--charcoal); background: transparent;
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+      color: var(--charcoal); transition: var(--transition);
+    }
+    .notify-btn:hover { background: var(--charcoal); color: #fff; }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.7);
+      padding: 5rem 5% 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: var(--font-display); font-size: 1.6rem; font-weight: 600;
+      color: #fff; margin-bottom: 0.5rem;
+    }
+    .footer-brand-sub { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 1rem; }
+    .footer-desc { font-size: 0.82rem; line-height: 1.9; max-width: 280px; }
+    .footer-social { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); font-size: 0.75rem;
+      transition: var(--transition);
+    }
+    .social-link:hover { border-color: var(--gold-accent); color: var(--gold-accent); background: rgba(201,169,110,0.1); }
+
+    .footer-col-title {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #fff; font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a {
+      font-size: 0.82rem; color: rgba(255,255,255,0.6); transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold-accent); }
+
+    .footer-contact-item { display: flex; gap: 0.8rem; margin-bottom: 1rem; align-items: flex-start; }
+    .footer-contact-item svg { width: 14px; height: 14px; stroke: var(--gold-accent); fill: none; flex-shrink: 0; margin-top: 2px; }
+    .footer-contact-item span { font-size: 0.82rem; line-height: 1.6; }
+
+    .newsletter-form { display: flex; margin-top: 0.8rem; }
+    .newsletter-input {
+      flex: 1; padding: 0.7rem 1rem;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; font-size: 0.8rem; font-family: var(--font-body);
+      outline: none; transition: border-color var(--transition);
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-input:focus { border-color: var(--gold-accent); }
+    .newsletter-submit {
+      padding: 0.7rem 1.2rem;
+      background: var(--gold-accent); color: #fff;
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+      transition: background var(--transition);
+    }
+    .newsletter-submit:hover { background: #b8924a; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.75rem; }
+    .footer-payment { display: flex; gap: 0.5rem; }
+    .pay-badge {
+      padding: 0.25rem 0.6rem; border: 1px solid rgba(255,255,255,0.15);
+      font-size: 0.6rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.5);
+    }
+
+    /* ============================
+       PRODUCT LISTING PAGE
+    ============================ */
+    .listing-hero {
+      margin-top: var(--nav-h);
+      background: var(--off-white);
+      padding: 3rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .listing-hero-title {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 400;
+    }
+    .breadcrumb {
+      display: flex; gap: 0.5rem; align-items: center;
+      font-size: 0.75rem; color: var(--silver-deep);
+    }
+    .breadcrumb a:hover { color: var(--gold-accent); }
+    .breadcrumb span { color: var(--charcoal); }
+
+    .listing-wrap {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 2rem; padding: 2.5rem 5%;
+    }
+
+    /* Sidebar Filters */
+    .filter-sidebar {}
+    .filter-group { margin-bottom: 2rem; }
+    .filter-title {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--silver-light);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 0.6rem; }
+    .filter-opt {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem; cursor: pointer;
+      transition: color var(--transition);
+    }
+    .filter-opt:hover { color: var(--gold-accent); }
+    .filter-check {
+      width: 16px; height: 16px; border: 1.5px solid rgba(192,192,192,0.6);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .filter-opt.checked .filter-check { background: var(--charcoal); border-color: var(--charcoal); }
+    .filter-opt.checked .filter-check::after { content: '✓'; color: #fff; font-size: 0.6rem; }
+
+    .price-range-wrap { display: flex; gap: 0.5rem; }
+    .price-input {
+      flex: 1; padding: 0.5rem; border: 1px solid var(--silver-light);
+      font-size: 0.8rem; font-family: var(--font-body); outline: none;
+      transition: border-color var(--transition);
+    }
+    .price-input:focus { border-color: var(--gold-accent); }
+
+    /* Product Grid */
+    .listing-grid-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .detail-gallery {}
+    .gallery-main {
+      height: 500px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; margin-bottom: 0.8rem;
+    }
+    .gallery-thumbs { display: flex; gap: 0.6rem; }
+    .gallery-thumb {
+      width: 72px; height: 72px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; border: 2px solid transparent; cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    .gallery-thumb.active { border-color: var(--gold-accent); }
+
+    .detail-info {}
+    .detail-brand { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 0.5rem; }
+    .detail-name { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; margin-bottom: 0.5rem; line-height: 1.2; }
+    .detail-meta { font-size: 0.78rem; color: var(--silver-deep); margin-bottom: 1rem; }
+    .detail-price-wrap { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+    .detail-price { font-size: 1.6rem; font-weight: 600; }
+    .detail-price-orig { font-size: 1rem; color: var(--silver-deep); text-decoration: line-through; }
+    .detail-discount { font-size: 0.8rem; color: #7ab88a; font-weight: 600; }
+
+    .detail-divider { height: 1px; background: var(--silver-light); margin: 1.5rem 0; }
+    .detail-desc { font-size: 0.88rem; line-height: 1.9; color: var(--charcoal-light); margin-bottom: 1.5rem; }
+
+    .size-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.8rem; display: flex; justify-content: space-between; }
+    .size-link { color: var(--gold-accent); font-weight: 400; cursor: pointer; }
+    .sizes { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .size-btn {
+      width: 42px; height: 42px; border: 1.5px solid var(--silver-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; transition: var(--transition); cursor: pointer;
+    }
+    .size-btn:hover, .size-btn.active { border-color: var(--charcoal); background: var(--charcoal); color: #fff; }
+    .size-btn.unavail { opacity: 0.35; pointer-events: none; text-decoration: line-through; }
+
+    .qty-wrap { display: flex; align-items: center; gap: 0; margin-bottom: 1.5rem; }
+    .qty-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-right: 1.5rem; }
+    .qty-btn {
+      width: 38px; height: 38px; border: 1.5px solid var(--silver-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; transition: var(--transition);
+    }
+    .qty-btn:hover { background: var(--off-white); }
+    .qty-num {
+      width: 44px; height: 38px; border-top: 1.5px solid var(--silver-light); border-bottom: 1.5px solid var(--silver-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 500;
+    }
+
+    .detail-actions { display: flex; gap: 0.8rem; margin-bottom: 1rem; }
+    .btn-primary {
+      flex: 1; padding: 1rem;
+      background: var(--charcoal); color: #fff;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--gold-accent); }
+    .btn-outline {
+      width: 48px; height: 48px; border: 1.5px solid var(--silver-light);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--charcoal); }
+    .btn-outline svg { width: 18px; height: 18px; stroke: var(--charcoal); fill: none; }
+
+    .detail-features { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+    .detail-feat { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; }
+    .detail-feat svg { width: 20px; height: 20px; stroke: var(--gold-accent); fill: none; }
+    .detail-feat span { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver-deep); }
+
+    /* ============================
+       CART PAGE
+    ============================ */
+    .cart-page { padding-top: var(--nav-h); }
+    .cart-wrap {
+      display: grid; grid-template-columns: 1fr 380px;
+      gap: 2.5rem; padding: 2.5rem 5%;
+    }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .cart-page-title { font-family: var(--font-display); font-size: 2rem; font-weight: 400; }
+    .clear-cart { font-size: 0.75rem; color: var(--silver-deep); cursor: pointer; transition: color var(--transition); }
+    .clear-cart:hover { color: #c44; }
+
+    .cart-item {
+      display: flex; gap: 1.2rem; padding: 1.2rem 0;
+      border-bottom: 1px solid var(--silver-light);
+    }
+    .cart-item-img {
+      width: 90px; height: 90px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; flex-shrink: 0;
+    }
+    .cart-item-details { flex: 1; }
+    .cart-item-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .cart-item-meta { font-size: 0.75rem; color: var(--silver-deep); margin-bottom: 0.8rem; }
+    .cart-item-controls { display: flex; align-items: center; gap: 1rem; }
+    .cart-qty { display: flex; align-items: center; border: 1px solid var(--silver-light); }
+    .cart-qty button { width: 30px; height: 30px; font-size: 1rem; transition: background var(--transition); }
+    .cart-qty button:hover { background: var(--off-white); }
+    .cart-qty span { width: 36px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; border-left: 1px solid var(--silver-light); border-right: 1px solid var(--silver-light); }
+    .cart-remove { font-size: 0.72rem; color: var(--silver-deep); cursor: pointer; transition: color var(--transition); }
+    .cart-remove:hover { color: #c44; }
+    .cart-item-price { font-weight: 600; font-size: 1rem; }
+
+    .coupon-wrap { display: flex; margin-top: 1.5rem; gap: 0; }
+    .coupon-input {
+      flex: 1; padding: 0.7rem 1rem;
+      border: 1px solid var(--silver-light); border-right: none;
+      font-size: 0.82rem; font-family: var(--font-body); outline: none;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .coupon-input:focus { border-color: var(--gold-accent); }
+    .coupon-btn {
+      padding: 0.7rem 1.5rem;
+      border: 1px solid var(--charcoal); background: transparent;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+      transition: var(--transition);
+    }
+    .coupon-btn:hover { background: var(--charcoal); color: #fff; }
+
+    .cart-summary {
+      background: var(--off-white); padding: 2rem; height: fit-content;
+      border: 1px solid rgba(192,192,192,0.2);
+    }
+    .summary-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.8rem; font-size: 0.85rem; }
+    .summary-row.total {
+      font-weight: 600; font-size: 1rem;
+      padding-top: 1rem; margin-top: 0.5rem;
+      border-top: 1px solid var(--silver-light);
+    }
+    .summary-row.discount { color: #7ab88a; }
+    .checkout-btn {
+      width: 100%; padding: 1rem; margin-top: 1.5rem;
+      background: var(--charcoal); color: #fff;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      transition: background var(--transition);
+    }
+    .checkout-btn:hover { background: var(--gold-accent); }
+
+    /* ============================
+       CHECKOUT PAGE
+    ============================ */
+    .checkout-page { padding-top: var(--nav-h); }
+    .checkout-wrap {
+      display: grid; grid-template-columns: 1fr 400px;
+      gap: 2.5rem; padding: 2.5rem 5%;
+    }
+    .checkout-title { font-family: var(--font-display); font-size: 2rem; font-weight: 400; margin-bottom: 2rem; }
+    .form-section-title {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--silver-light);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--charcoal-light); }
+    .form-input {
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--silver-light); background: #fff;
+      font-size: 0.85rem; font-family: var(--font-body);
+      outline: none; transition: border-color var(--transition);
+    }
+    .form-input:focus { border-color: var(--gold-accent); }
+    .form-select {
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--silver-light); background: #fff;
+      font-size: 0.85rem; font-family: var(--font-body);
+      outline: none; cursor: pointer;
+    }
+
+    /* ============================
+       PAYMENT PAGE
+    ============================ */
+    .payment-page { padding-top: var(--nav-h); }
+    .payment-wrap {
+      display: grid; grid-template-columns: 1fr 380px;
+      gap: 2.5rem; padding: 2.5rem 5%;
+    }
+    .payment-title { font-family: var(--font-display); font-size: 2rem; font-weight: 400; margin-bottom: 2rem; }
+    .secure-badge {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; color: #7ab88a; margin-bottom: 1.5rem;
+    }
+    .secure-badge svg { width: 16px; height: 16px; stroke: #7ab88a; fill: none; }
+
+    .payment-methods { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .pay-method-btn {
+      flex: 1; min-width: 100px;
+      padding: 0.8rem; border: 2px solid var(--silver-light);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      cursor: pointer; transition: var(--transition);
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+      color: var(--charcoal-light);
+    }
+    .pay-method-btn.active { border-color: var(--gold-accent); color: var(--gold-accent); background: rgba(201,169,110,0.06); }
+    .pay-method-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; }
+
+    .upi-input-wrap { display: flex; margin-bottom: 1.5rem; }
+    .upi-input {
+      flex: 1; padding: 0.8rem 1rem;
+      border: 1.5px solid var(--silver-light); border-right: none;
+      font-size: 0.85rem; font-family: var(--font-body); outline: none;
+    }
+    .upi-verify {
+      padding: 0.8rem 1.5rem;
+      background: var(--charcoal); color: #fff;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+      transition: background var(--transition);
+    }
+    .upi-verify:hover { background: var(--gold-accent); }
+
+    .card-fields { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+    .pay-btn {
+      width: 100%; padding: 1rem;
+      background: var(--gold-accent); color: #fff;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      transition: background var(--transition);
+    }
+    .pay-btn:hover { background: #b8924a; }
+
+    .payment-security {
+      display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .sec-badge {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.68rem; color: var(--silver-deep);
+    }
+    .sec-badge svg { width: 14px; height: 14px; stroke: var(--silver-deep); fill: none; }
+
+    /* Order Summary in payment/checkout */
+    .order-summary {
+      background: var(--off-white); padding: 2rem; height: fit-content;
+      border: 1px solid rgba(192,192,192,0.2);
+      position: sticky; top: calc(var(--nav-h) + 1rem);
+    }
+    .order-item { display: flex; gap: 0.8rem; margin-bottom: 1rem; align-items: center; }
+    .order-item-img {
+      width: 56px; height: 56px; background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0; border: 1px solid rgba(192,192,192,0.2);
+    }
+    .order-item-name { font-size: 0.82rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .order-item-meta { font-size: 0.72rem; color: var(--silver-deep); }
+    .order-item-price { margin-left: auto; font-size: 0.88rem; font-weight: 600; }
+
+    /* ============================
+       WISHLIST PAGE
+    ============================ */
+    .wishlist-page { padding-top: var(--nav-h); }
+    .wishlist-wrap { padding: 2.5rem 5%; }
+    .wishlist-title { font-family: var(--font-display); font-size: 2rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .wishlist-count { font-size: 0.82rem; color: var(--silver-deep); margin-bottom: 2rem; }
+    .wishlist-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .wishlist-grid .product-img-placeholder { height: 250px; }
+
+    /* ============================
+       ABOUT PAGE
+    ============================ */
+    .about-page { padding-top: var(--nav-h); }
+    .about-hero {
+      height: 420px; background: var(--blush);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .about-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,169,110,0.12) 0%, transparent 70%);
+    }
+    .about-hero-content { position: relative; z-index: 1; }
+    .about-hero-title { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; font-style: italic; margin-bottom: 1rem; }
+    .about-hero-sub { font-size: 0.82rem; color: var(--charcoal-light); max-width: 440px; line-height: 1.8; }
+
+    .about-story { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding: 5rem 5%; align-items: center; }
+    .about-img { height: 480px; background: var(--off-white); display: flex; align-items: center; justify-content: center; font-size: 8rem; }
+    .about-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-accent); font-weight: 600; margin-bottom: 1rem; }
+    .about-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; line-height: 1.3; margin-bottom: 1.5rem; }
+    .about-text { font-size: 0.88rem; line-height: 2; color: var(--charcoal-light); margin-bottom: 1rem; }
+
+    .about-values { background: var(--off-white); padding: 5rem 5%; text-align: center; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .value-card { padding: 2.5rem; background: #fff; border: 1px solid rgba(192,192,192,0.2); }
+    .value-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .value-name { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .value-text { font-size: 0.82rem; color: var(--charcoal-light); line-height: 1.8; }
+
+    /* ============================
+       CONTACT PAGE
+    ============================ */
+    .contact-page { padding-top: var(--nav-h); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding: 5rem 5%; }
+    .contact-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 400; margin-bottom: 1rem; }
+    .contact-text { font-size: 0.88rem; color: var(--charcoal-light); line-height: 1.9; margin-bottom: 2rem; }
+    .contact-info-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .contact-info-icon {
+      width: 40px; height: 40px; background: var(--blush);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-info-icon svg { width: 16px; height: 16px; stroke: var(--gold-accent); fill: none; }
+    .contact-info-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.3rem; }
+    .contact-info-val { font-size: 0.88rem; color: var(--charcoal-light); }
+
+    .contact-form { background: var(--off-white); padding: 2.5rem; }
+    .contact-form-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; margin-bottom: 1.5rem; }
+    .contact-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-textarea {
+      width: 100%; padding: 0.8rem 1rem;
+      border: 1.5px solid var(--silver-light); background: #fff;
+      font-size: 0.85rem; font-family: var(--font-body); resize: vertical;
+      min-height: 120px; outline: none; transition: border-color var(--transition);
+    }
+    .form-textarea:focus { border-color: var(--gold-accent); }
+    .submit-btn {
+      padding: 0.9rem 2.5rem;
+      background: var(--charcoal); color: #fff;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+      transition: background var(--transition);
+    }
+    .submit-btn:hover { background: var(--gold-accent); }
+
+    /* ============================
+       MOBILE MENU
+    ============================ */
+    .mobile-nav {
+      position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+      background: var(--white); z-index: 999;
+      display: flex; flex-direction: column; padding: 2rem 5%;
+      transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .mobile-nav-link {
+      font-family: var(--font-display); font-size: 1.8rem; font-weight: 400;
+      padding: 0.5rem 0; border-bottom: 1px solid var(--silver-light);
+      cursor: pointer; transition: color var(--transition);
+    }
+    .mobile-nav-link:hover { color: var(--gold-accent); }
+
+    /* ============================
+       TOAST
+    ============================ */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--charcoal); color: #fff;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.82rem; letter-spacing: 0.08em;
+      z-index: 9999;
+      transform: translateY(20px); opacity: 0;
+      transition: all 0.35s ease;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { font-size: 1rem; }
+
+    /* ============================
+       ANIMATIONS ON SCROLL
+    ============================ */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 1100px) {
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .arrivals-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .listing-wrap { grid-template-columns: 200px 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .detail-wrap, .about-story, .contact-wrap { grid-template-columns: 1fr; }
+      .cart-wrap, .checkout-wrap, .payment-wrap { grid-template-columns: 1fr; }
+      .listing-wrap { grid-template-columns: 1fr; }
+      .filter-sidebar { display: none; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .wishlist-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      :root { --nav-h: 60px; }
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .cat-card { padding: 1.2rem 0.5rem; }
+      .cat-icon { width: 50px; height: 50px; font-size: 1.4rem; }
+      .arrivals-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .wishlist-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .contact-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .section { padding: 4rem 4%; }
+    }
+
+    /* ============================
+       UTILITIES
+    ============================ */
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+    .flex { display: flex; }
+    .gap-1 { gap: 0.5rem; }
+    .items-center { align-items: center; }
+  </style>
+</head>
+<body>
+
+<!-- ==============================
+     NAVIGATION
+============================== -->
+<nav class="nav" id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-main">Pankhudi</div>
+    <div class="nav-logo-sub">Silver Jewellery</div>
+  </div>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('listing')">Shop</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="nav-icons">
+    <button class="nav-icon-btn" title="Search" onclick="document.querySelector('.search-input')?.focus(); showPage('listing')">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="Wishlist" onclick="showPage('wishlist')">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="badge" id="wishlist-count">0</span>
+    </button>
+    <button class="nav-icon-btn" title="Cart" onclick="showPage('cart')">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="badge" id="cart-count">0</span>
+    </button>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-links">
+    <div class="mobile-nav-link" onclick="showPage('home'); toggleMobileNav()">Home</div>
+    <div class="mobile-nav-link" onclick="showPage('listing'); toggleMobileNav()">Shop</div>
+    <div class="mobile-nav-link" onclick="showPage('wishlist'); toggleMobileNav()">Wishlist</div>
+    <div class="mobile-nav-link" onclick="showPage('cart'); toggleMobileNav()">Cart</div>
+    <div class="mobile-nav-link" onclick="showPage('about'); toggleMobileNav()">About Us</div>
+    <div class="mobile-nav-link" onclick="showPage('contact'); toggleMobileNav()">Contact</div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<!-- ==============================
+     HOME PAGE
+============================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <section class="hero" id="hero">
+    <div class="slide active slide-1">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <div class="slide-tag">New Collection 2025</div>
+        <h1 class="slide-title">Moonlit Sterling<br><em style="font-style:italic;">Ring Set</em></h1>
+        <p class="slide-desc">Handcrafted 925 sterling silver rings adorned<br>with delicate floral motifs. Timeless elegance.</p>
+        <a class="slide-cta" href="#" onclick="showPage('listing')">
+          Shop Now
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="slide-jewel">
+        <div class="jewel-circle"><div class="jewel-inner">💍</div></div>
+      </div>
+    </div>
+
+    <div class="slide slide-2">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Best Seller</div>
+        <h1 class="slide-title">Celestial Chain<br><em style="font-style:italic;">Necklace</em></h1>
+        <p class="slide-desc">Layered silver chains with hand-set cubic zirconia<br>pendants. Effortlessly luminous.</p>
+        <a class="slide-cta" href="#" onclick="showPage('listing')">
+          Explore
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="slide-jewel">
+        <div class="jewel-circle"><div class="jewel-inner">📿</div></div>
+      </div>
+    </div>
+
+    <div class="slide slide-3">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Limited Edition</div>
+        <h1 class="slide-title">Ethereal Drop<br><em style="font-style:italic;">Earrings</em></h1>
+        <p class="slide-desc">Cascading silver drops with moonstone accents.<br>Nature-inspired artistry.</p>
+        <a class="slide-cta" href="#" onclick="showPage('listing')">
+          Discover
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="slide-jewel">
+        <div class="jewel-circle"><div class="jewel-inner">✨</div></div>
+      </div>
+    </div>
+
+    <div class="slide slide-4">
+      <div class="slide-bg"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Summer 2025</div>
+        <h1 class="slide-title">Bloom Charm<br><em style="font-style:italic;">Bracelet</em></h1>
+        <p class="slide-desc">Delicate floral charms on a fine silver chain.<br>Pure femininity captured in silver.</p>
+        <a class="slide-cta" href="#" onclick="showPage('listing')">
+          Shop Now
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="slide-jewel">
+        <div class="jewel-circle"><div class="jewel-inner">🌸</div></div>
+      </div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots"></div>
+    <div class="slider-arrows">
+      <button class="arrow-btn" onclick="prevSlide()">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M18 15l-6-6-6 6"/></svg>
+      </button>
+      <button class="arrow-btn" onclick="nextSlide()">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Browse By</span>
+      <h2 class="section-title">Shop Categories</h2>
+      <p class="section-subtitle">Find your perfect piece from our curated collection</p>
+    </div>
+    <div class="categories-grid" id="catGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section section-alt">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Top Picks</span>
+      <h2 class="section-title">Best Selling Jewellery</h2>
+      <p class="section-subtitle">Our most loved pieces, crafted with exceptional artisanship</p>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-fade-left"></div>
+      <div class="carousel-fade-right"></div>
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOUNT BANNER -->
+  <div class="discount-banner reveal">
+    <div class="discount-inner">
+      <div class="discount-eyebrow">Exclusive Offer</div>
+      <h2 class="discount-title">Flat <em>10%–20% Off</em> on<br>Selected Silver Jewellery</h2>
+      <p class="discount-desc">Use code PANKHUDI10 at checkout. Limited time offer on handpicked silver pieces from our premium collection.</p>
+      <div class="discount-pills">
+        <div class="pill">10% on Rings & Earrings</div>
+        <div class="pill">15% on Necklaces</div>
+        <div class="pill">20% on Bracelets</div>
+      </div>
+      <a class="discount-cta" href="#" onclick="showPage('listing')">Shop the Sale</a>
+    </div>
+  </div>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Fresh In</span>
+      <h2 class="section-title">New Arrivals & Coming Soon</h2>
+      <p class="section-subtitle">Be the first to own our newest creations</p>
+    </div>
+    <div class="arrivals-grid" id="arrivalsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Pankhudi</div>
+        <div class="footer-brand-sub">Silver Jewellery</div>
+        <p class="footer-desc">Premium handcrafted silver jewellery that celebrates femininity, elegance and timeless beauty. Each piece is crafted with love and meticulous attention to detail.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/pankhudi_silver" target="_blank" class="social-link" title="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="social-link" title="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" title="Pinterest">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.99.03-2.85.19-.78 1.29-5.45 1.29-5.45s-.33-.66-.33-1.63c0-1.53.89-2.67 1.99-2.67.94 0 1.39.7 1.39 1.55 0 .94-.6 2.36-.91 3.67-.26 1.1.54 1.99 1.62 1.99 1.94 0 3.24-2.46 3.24-5.37 0-2.22-1.5-3.89-4.2-3.89-3.06 0-4.95 2.29-4.95 4.83 0 .88.26 1.5.66 1.98.18.22.21.31.14.56-.07.23-.22.78-.28 1-.09.32-.36.44-.65.32-1.8-.73-2.64-2.7-2.64-4.9 0-3.6 3.01-7.9 8.97-7.9 4.79 0 7.95 3.46 7.95 7.18 0 4.9-2.73 8.58-6.74 8.58-1.34 0-2.6-.72-3.04-1.54l-.84 3.22c-.3 1.12-.89 2.25-1.43 3.06C10.73 21.94 11.35 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="#" class="social-link" title="WhatsApp">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('listing')">Shop All</a>
+          <a href="#" onclick="showPage('about')">About Us</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#">Size Guide</a>
+          <a href="#">Care Guide</a>
+          <a href="#">FAQs</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Categories</div>
+        <div class="footer-links">
+          <a href="#" onclick="filterAndGo('Rings')">Rings</a>
+          <a href="#" onclick="filterAndGo('Bracelets')">Bracelets</a>
+          <a href="#" onclick="filterAndGo('Chains')">Chains</a>
+          <a href="#" onclick="filterAndGo('Necklaces')">Necklaces</a>
+          <a href="#" onclick="filterAndGo('Earrings')">Earrings</a>
+          <a href="#" onclick="filterAndGo('Anklets')">Anklets</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact Us</div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 12 19.79 19.79 0 0 1 1.82 3.34 2 2 0 0 1 3.8 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hello@pankhudisilverjewellery.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Surat, Gujarat, India</span>
+        </div>
+        <div class="footer-col-title" style="margin-top:1.5rem;">Newsletter</div>
+        <p style="font-size:0.8rem;margin-bottom:0.8rem;">Get exclusive offers & early access to new collections.</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Your email" />
+          <button class="newsletter-submit" onclick="showToast('Subscribed! 🎉')">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pankhudi Silver Jewellery. All rights reserved. | Instagram: <a href="https://instagram.com/pankhudi_silver" target="_blank" style="color:var(--gold-accent)">@pankhudi_silver</a></p>
+      <div class="footer-payment">
+        <div class="pay-badge">UPI</div>
+        <div class="pay-badge">Visa</div>
+        <div class="pay-badge">MasterCard</div>
+        <div class="pay-badge">RuPay</div>
+        <div class="pay-badge">NetBanking</div>
+      </div>
+    </div>
+  </footer>
+</div><!-- end home page -->
+
+
+<!-- ==============================
+     PRODUCT LISTING PAGE
+============================== -->
+<div class="page" id="page-listing">
+  <div class="listing-hero">
+    <div>
+      <div class="breadcrumb">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" stroke="#9e9e9e" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <span id="listing-breadcrumb">All Products</span>
+      </div>
+      <h1 class="listing-hero-title" id="listing-title">All Products</h1>
+    </div>
+    <div style="font-size:0.82rem;color:var(--silver-deep)"><span id="listing-count">24</span> items</div>
+  </div>
+
+  <div class="listing-wrap">
+    <aside class="filter-sidebar">
+      <div class="filter-group">
+        <div class="filter-title">Categories <span>+</span></div>
+        <div class="filter-options" id="catFilters">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Price Range <span>+</span></div>
+        <div class="price-range-wrap">
+          <input type="number" class="price-input" placeholder="Min ₹" />
+          <input type="number" class="price-input" placeholder="Max ₹" />
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Material <span>+</span></div>
+        <div class="filter-options">
+          <div class="filter-opt checked"><div class="filter-check"></div>925 Sterling Silver</div>
+          <div class="filter-opt"><div class="filter-check"></div>Silver with CZ</div>
+          <div class="filter-opt"><div class="filter-check"></div>Oxidised Silver</div>
+          <div class="filter-opt"><div class="filter-check"></div>Rose Gold Plated</div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Sort <span>+</span></div>
+        <div class="filter-options">
+          <div class="filter-opt"><div class="filter-check"></div>Price: Low to High</div>
+          <div class="filter-opt"><div class="filter-check"></div>Price: High to Low</div>
+          <div class="filter-opt checked"><div class="filter-check"></div>Best Selling</div>
+          <div class="filter-opt"><div class="filter-check"></div>Newest First</div>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="search-bar">
+        <input type="text" class="search-input" placeholder="Search jewellery..." id="searchInput" oninput="filterProducts()" />
+        <button class="search-btn">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </button>
+      </div>
+      <div class="listing-grid-header">
+        <div class="result-count" id="listing-result-count">Showing 24 products</div>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option>Best Selling</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     PRODUCT DETAIL PAGE
+============================== -->
+<div class="page" id="page-detail">
+  <div class="detail-page">
+    <div class="detail-wrap">
+      <div class="detail-gallery">
+        <div class="gallery-main" id="galleryMain">💍</div>
+        <div class="gallery-thumbs" id="galleryThumbs">
+          <div class="gallery-thumb active" onclick="setThumb(this,'💍')">💍</div>
+          <div class="gallery-thumb" onclick="setThumb(this,'✨')">✨</div>
+          <div class="gallery-thumb" onclick="setThumb(this,'🔮')">🔮</div>
+          <div class="gallery-thumb" onclick="setThumb(this,'🌟')">🌟</div>
+        </div>
+      </div>
+      <div class="detail-info" id="detailInfo">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">You May Also Like</span>
+        <h2 class="section-title">Related Products</h2>
+      </div>
+      <div class="products-grid" id="relatedGrid"><!-- Filled by JS --></div>
+    </section>
+  </div>
+</div>
+
+<!-- ==============================
+     CART PAGE
+============================== -->
+<div class="page" id="page-cart">
+  <div class="cart-page">
+    <div style="padding:2.5rem 5% 0">
+      <div class="breadcrumb">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" stroke="#9e9e9e" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <span>Cart</span>
+      </div>
+    </div>
+    <div class="cart-wrap">
+      <div>
+        <div class="cart-header">
+          <h1 class="cart-page-title">Shopping Bag</h1>
+          <span class="clear-cart" onclick="clearCart()">Clear All</span>
+        </div>
+        <div id="cartItems"><!-- Filled by JS --></div>
+        <div class="coupon-wrap">
+          <input type="text" class="coupon-input" placeholder="Enter coupon code" id="couponInput" />
+          <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+        </div>
+      </div>
+      <div>
+        <div class="cart-summary">
+          <div class="summary-title">Order Summary</div>
+          <div id="cartSummary"><!-- Filled by JS --></div>
+          <button class="checkout-btn" onclick="showPage('checkout')">Proceed to Checkout →</button>
+          <div style="text-align:center;margin-top:1rem;">
+            <a href="#" onclick="showPage('listing')" style="font-size:0.75rem;color:var(--silver-deep);">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     CHECKOUT PAGE
+============================== -->
+<div class="page" id="page-checkout">
+  <div class="checkout-page">
+    <div class="checkout-wrap">
+      <div>
+        <h1 class="checkout-title">Checkout</h1>
+
+        <div class="form-section-title">Shipping Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" class="form-input" placeholder="Priya" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" class="form-input" placeholder="Sharma" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-input" placeholder="priya@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone *</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Address *</label>
+            <input type="text" class="form-input" placeholder="House No., Street, Area" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">City *</label>
+            <input type="text" class="form-input" placeholder="Surat" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">State *</label>
+            <select class="form-select form-input">
+              <option>Gujarat</option>
+              <option>Maharashtra</option>
+              <option>Rajasthan</option>
+              <option>Delhi</option>
+              <option>Karnataka</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">PIN Code *</label>
+            <input type="text" class="form-input" placeholder="395001" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input type="text" class="form-input" value="India" readonly />
+          </div>
+        </div>
+
+        <div class="form-section-title">Billing Details</div>
+        <div class="form-grid">
+          <div class="form-group full" style="flex-direction:row;align-items:center;gap:0.8rem;">
+            <input type="checkbox" id="sameBilling" style="width:16px;height:16px;" checked />
+            <label for="sameBilling" style="font-size:0.85rem;cursor:pointer;">Same as shipping address</label>
+          </div>
+        </div>
+
+        <div class="form-section-title">Coupon Code</div>
+        <div class="coupon-wrap" style="margin-bottom:2rem;">
+          <input type="text" class="coupon-input" placeholder="PANKHUDI10" id="checkoutCoupon" />
+          <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <button class="btn-primary" style="width:100%;padding:1rem;font-size:0.78rem;letter-spacing:0.2em;" onclick="showPage('payment')">
+          Continue to Payment →
+        </button>
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-title">Your Order</div>
+        <div id="checkoutOrderItems"><!-- Filled by JS --></div>
+        <div class="detail-divider"></div>
+        <div id="checkoutSummary"><!-- Filled by JS --></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     PAYMENT PAGE
+============================== -->
+<div class="page" id="page-payment">
+  <div class="payment-page">
+    <div class="payment-wrap">
+      <div>
+        <h1 class="payment-title">Secure Payment</h1>
+        <div class="secure-badge">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          256-bit SSL Encrypted. Your payment information is safe.
+        </div>
+
+        <div class="form-section-title">Select Payment Method</div>
+        <div class="payment-methods">
+          <button class="pay-method-btn active" onclick="selectPayMethod(this,'upi')">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            UPI
+          </button>
+          <button class="pay-method-btn" onclick="selectPayMethod(this,'card')">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Card
+          </button>
+          <button class="pay-method-btn" onclick="selectPayMethod(this,'netbanking')">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Net Banking
+          </button>
+          <button class="pay-method-btn" onclick="selectPayMethod(this,'wallet')">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+            Wallet
+          </button>
+        </div>
+
+        <!-- UPI Section -->
+        <div id="upi-section">
+          <div class="form-section-title">UPI Payment</div>
+          <p style="font-size:0.82rem;color:var(--charcoal-light);margin-bottom:1rem;">Enter your UPI ID to pay directly from your bank account.</p>
+          <div class="upi-input-wrap">
+            <input type="text" class="upi-input" placeholder="yourname@upi" />
+            <button class="upi-verify">Verify</button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--silver-deep);">Accepted: GPay, PhonePe, Paytm, BHIM, Amazon Pay</p>
+          <div style="display:flex;gap:0.8rem;margin-top:0.8rem;flex-wrap:wrap;">
+            <div style="padding:0.4rem 0.8rem;border:1px solid var(--silver-light);font-size:0.7rem;color:var(--silver-deep);">GPay</div>
+            <div style="padding:0.4rem 0.8rem;border:1px solid var(--silver-light);font-size:0.7rem;color:var(--silver-deep);">PhonePe</div>
+            <div style="padding:0.4rem 0.8rem;border:1px solid var(--silver-light);font-size:0.7rem;color:var(--silver-deep);">Paytm</div>
+            <div style="padding:0.4rem 0.8rem;border:1px solid var(--silver-light);font-size:0.7rem;color:var(--silver-deep);">BHIM</div>
+          </div>
+        </div>
+
+        <!-- Card Section -->
+        <div id="card-section" style="display:none;">
+          <div class="form-section-title">Card Details</div>
+          <div class="card-fields">
+            <div class="form-group">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" />
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr;">
+              <div class="form-group">
+                <label class="form-label">Expiry Month</label>
+                <input type="text" class="form-input" placeholder="MM" maxlength="2" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Expiry Year</label>
+                <input type="text" class="form-input" placeholder="YY" maxlength="2" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CVV</label>
+                <input type="password" class="form-input" placeholder="•••" maxlength="3" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cardholder Name</label>
+              <input type="text" class="form-input" placeholder="As on card" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Netbanking Section -->
+        <div id="netbanking-section" style="display:none;">
+          <div class="form-section-title">Net Banking</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-bottom:1.5rem;">
+            <div class="pay-method-btn" style="min-width:unset;">SBI</div>
+            <div class="pay-method-btn" style="min-width:unset;">HDFC</div>
+            <div class="pay-method-btn" style="min-width:unset;">ICICI</div>
+            <div class="pay-method-btn" style="min-width:unset;">Axis</div>
+            <div class="pay-method-btn" style="min-width:unset;">Kotak</div>
+            <div class="pay-method-btn" style="min-width:unset;">PNB</div>
+            <div class="pay-method-btn" style="min-width:unset;">BOB</div>
+            <div class="pay-method-btn" style="min-width:unset;">Other</div>
+          </div>
+        </div>
+
+        <!-- Wallet Section -->
+        <div id="wallet-section" style="display:none;">
+          <div class="form-section-title">Digital Wallets</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin-bottom:1.5rem;">
+            <div class="pay-method-btn" style="min-width:unset;">Paytm</div>
+            <div class="pay-method-btn" style="min-width:unset;">MobiKwik</div>
+            <div class="pay-method-btn" style="min-width:unset;">Freecharge</div>
+            <div class="pay-method-btn" style="min-width:unset;">Amazon Pay</div>
+            <div class="pay-method-btn" style="min-width:unset;">Airtel</div>
+            <div class="pay-method-btn" style="min-width:unset;">JioMoney</div>
+          </div>
+        </div>
+
+        <button class="pay-btn" onclick="confirmPayment()">Pay Now ₹<span id="payTotal">0</span></button>
+
+        <div class="payment-security">
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            100% Secure
+          </div>
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            PCI DSS Compliant
+          </div>
+          <div class="sec-badge">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            256-bit Encryption
+          </div>
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-title">Order Summary</div>
+        <div id="paymentOrderItems"><!-- Filled by JS --></div>
+        <div class="detail-divider"></div>
+        <div id="paymentSummary"><!-- Filled by JS --></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     WISHLIST PAGE
+============================== -->
+<div class="page" id="page-wishlist">
+  <div class="wishlist-page">
+    <div class="wishlist-wrap">
+      <h1 class="wishlist-title">My Wishlist</h1>
+      <p class="wishlist-count" id="wishlist-items-count">0 items saved</p>
+      <div class="wishlist-grid" id="wishlistGrid"><!-- Filled by JS --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     ABOUT PAGE
+============================== -->
+<div class="page" id="page-about">
+  <div class="about-page">
+    <div class="about-hero">
+      <div class="about-hero-content">
+        <h1 class="about-hero-title">Our Story</h1>
+        <p class="about-hero-sub">Where passion meets craftsmanship — creating silver jewellery that tells your story.</p>
+      </div>
+    </div>
+
+    <div class="about-story">
+      <div class="about-img">🌸</div>
+      <div>
+        <div class="about-eyebrow">Who We Are</div>
+        <h2 class="about-title">Born from a Love of<br>Silver & Artistry</h2>
+        <p class="about-text">Pankhudi Silver Jewellery was born in Surat, the jewellery capital of India, from a dream to make premium handcrafted silver accessible to every woman who deserves to feel exquisite.</p>
+        <p class="about-text">Every piece in our collection is thoughtfully designed and handcrafted by skilled artisans using 925 sterling silver — ensuring each jewellery item is not just beautiful, but built to last a lifetime.</p>
+        <p class="about-text">We believe that jewellery is more than decoration — it's an expression of identity, a memory keeper, and a celebration of womanhood.</p>
+        <div style="display:flex;gap:2rem;margin-top:2rem;">
+          <div>
+            <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:600;color:var(--gold-accent);">500+</div>
+            <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--silver-deep);">Designs</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:600;color:var(--gold-accent);">10K+</div>
+            <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--silver-deep);">Happy Customers</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:600;color:var(--gold-accent);">5★</div>
+            <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--silver-deep);">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-values">
+      <span class="section-eyebrow">Our Promise</span>
+      <h2 class="section-title">What We Stand For</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">⚒️</div>
+          <div class="value-name">Handcrafted Excellence</div>
+          <p class="value-text">Every piece is hand-made by skilled artisans in Surat. No mass production — only thoughtful craftsmanship.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✅</div>
+          <div class="value-name">925 Certified Silver</div>
+          <p class="value-text">We use only BIS hallmarked 925 sterling silver — pure, durable and hypoallergenic.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <div class="value-name">Ethical & Sustainable</div>
+          <p class="value-text">We are committed to ethical sourcing and eco-friendly packaging because beauty shouldn't cost the earth.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="text-align:center;">
+      <span class="section-eyebrow">Find Us</span>
+      <h2 class="section-title" style="margin-bottom:0.8rem;">Follow Our Journey</h2>
+      <p class="section-subtitle">Join our community on Instagram @pankhudi_silver</p>
+      <a href="https://instagram.com/pankhudi_silver" target="_blank" style="display:inline-flex;align-items:center;gap:0.6rem;margin-top:1.5rem;padding:0.8rem 2rem;border:1.5px solid var(--charcoal);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;transition:all 0.3s;">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        @pankhudi_silver
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     CONTACT PAGE
+============================== -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-wrap">
+      <div>
+        <span class="section-eyebrow">Get In Touch</span>
+        <h1 class="contact-title">We'd Love to<br>Hear From You</h1>
+        <p class="contact-text">Whether you have a question about our products, need help with your order, or want to explore custom jewellery — we're here for you.</p>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 12 19.79 19.79 0 0 1 1.82 3.34 2 2 0 0 1 3.8 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Phone / WhatsApp</div>
+            <div class="contact-info-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">hello@pankhudisilverjewellery.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Store Location</div>
+            <div class="contact-info-val">Ring Road, Textile Market, Surat,<br>Gujarat 395002, India</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Business Hours</div>
+            <div class="contact-info-val">Mon – Sat: 10:00 AM – 7:00 PM<br>Sunday: 11:00 AM – 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="contact-form-title">Send a Message</div>
+          <div class="contact-grid">
+            <div class="contact-row">
+              <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-input" placeholder="Priya" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="priya@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-input" placeholder="Order inquiry, Custom design..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" placeholder="Tell us how we can help you..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="showToast('Message sent! We\'ll reply within 24 hours.')">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+<script>
+// ===== DATA =====
+const categoryMeta = {
+  Rings: { icon: '💍' },
+  Bracelets: { icon: '📿' },
+  Chains: { icon: '⛓️' },
+  Necklaces: { icon: '💎' },
+  Earrings: { icon: '✨' },
+  Anklets: { icon: '🌊' },
+};
+
+let products = [];
+let productsHash = '';
+const LIVE_REFRESH_MS = 2000;
+
+function getCategoryDisplay(cat) {
+  return categoryMeta[cat] || { icon: '📦' };
+}
+
+function buildCategoryList() {
+  const counts = products.reduce((acc, p) => {
+    const name = p.category || 'Other';
+    acc[name] = (acc[name] || 0) + 1;
+    return acc;
+  }, {});
+
+  const categories = Object.keys(counts).map(name => ({
+    name,
+    icon: getCategoryDisplay(name).icon,
+    count: counts[name],
+  }));
+
+  categories.sort((a, b) => a.name.localeCompare(b.name));
+  return categories;
+}
+
+function normalizeCategory(cat) {
+  if (!cat) return 'Other';
+  const lower = cat.toString().trim().toLowerCase();
+  const map = {
+    ring: 'Rings',
+    rings: 'Rings',
+    bracelet: 'Bracelets',
+    bracelets: 'Bracelets',
+    bangle: 'Bracelets',
+    'bangles & bracelets': 'Bracelets',
+    chain: 'Chains',
+    chains: 'Chains',
+    necklace: 'Necklaces',
+    necklaces: 'Necklaces',
+    earring: 'Earrings',
+    earrings: 'Earrings',
+    anklet: 'Anklets',
+    anklets: 'Anklets',
+    'bangles & bracelets': 'Bracelets',
+    'bangles and bracelets': 'Bracelets',
+    'silver ring': 'Rings',
+    'ring set': 'Rings',
+  };
+  if (map[lower]) return map[lower];
+  if (lower.includes('ring')) return 'Rings';
+  if (lower.includes('bracelet') || lower.includes('bangle')) return 'Bracelets';
+  if (lower.includes('chain')) return 'Chains';
+  if (lower.includes('necklace')) return 'Necklaces';
+  if (lower.includes('earring')) return 'Earrings';
+  if (lower.includes('anklet')) return 'Anklets';
+  return cat;
+}
+
+function computeProductsHash(list) {
+  return JSON.stringify(list.map(p => ({ id: p.id, name: p.name, price: p.price, original: p.original, category: p.category, badge: p.badge, desc: p.desc, stock: p.stock, image: p.image })));
+}
+
+// Load data from admin API and refresh live catalog when changed
+async function loadData() {
+  console.log('loadData called');
+  try {
+    console.log('Fetching /api/products');
+    const response = await fetch(`/api/products?t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' }
+    });
+    console.log('Response status:', response.status);
+    const data = await response.json();
+    console.log('Data received:', data);
+    const newProducts = (data.products || []).map(p => ({
+      ...p,
+      image: p.image || p.primary_image || null,
+      category: normalizeCategory(p.category),
+      stock: Number(p.stock) || 0,
+      price: Number(p.price) || 0,
+      original: Number(p.original) || Number(p.price) || 0,
+    }));
+    const newHash = computeProductsHash(newProducts);
+    if (newHash !== productsHash) {
+      console.log('Products changed, updating UI');
+      products = newProducts;
+      productsHash = newHash;
+      renderCategories();
+      renderProducts(getFilteredProducts());
+      renderCarousel();
+      showToast('Catalog updated with latest admin changes');
+    } else {
+      console.log('Products unchanged');
+    }
+  } catch (error) {
+    console.log('Error in loadData:', error);
+  }
+}
+
+function initLiveRefresh() {
+  loadData();
+  setInterval(loadData, LIVE_REFRESH_MS);
+}
+
+const newArrivals = [
+  { name:'Aurora Rose Ring', tag:'new', price:'₹1,499', icon:'🌹', soon:false },
+  { name:'Galaxy Drop Earrings', tag:'soon', price:'Coming Soon', icon:'🌌', soon:true },
+  { name:'Petal Chain Anklet', tag:'new', price:'₹1,199', icon:'🌺', soon:false },
+  { name:'Moonbeam Bracelet', tag:'soon', price:'Coming Soon', icon:'🌙', soon:true },
+];
+
+// ===== STATE =====
+let cart = [];
+let wishlist = [];
+let currentSlide = 0;
+let slideInterval;
+let activeCategory = 'All';
+let couponApplied = false;
+let couponDiscount = 0;
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  initLiveRefresh();
+  initSlider();
+  renderCategories();
+  renderArrivals();
+  renderCatFilters();
+  setupScrollReveal();
+  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('focus', loadData);
+  showPage('home'); // Ensure home page is shown
+});
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(page === 'cart') renderCart();
+  if(page === 'checkout') renderCheckoutSummary();
+  if(page === 'payment') renderPaymentSummary();
+  if(page === 'wishlist') renderWishlist();
+  if(page === 'listing') renderProducts(getFilteredProducts());
+}
+
+function filterAndGo(cat) {
+  activeCategory = cat;
+  document.getElementById('listing-title').textContent = cat;
+  document.getElementById('listing-breadcrumb').textContent = cat;
+  showPage('listing');
+}
+
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const ham = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+function handleScroll() {
+  const navbar = document.getElementById('navbar');
+  if(window.scrollY > 40) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+}
+
+// ===== SLIDER =====
+function initSlider() {
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('sliderDots');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsEl.appendChild(dot);
+  });
+  startAutoSlide();
+}
+
+function goToSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() { goToSlide(currentSlide + 1); resetAutoSlide(); }
+function prevSlide() { goToSlide(currentSlide - 1); resetAutoSlide(); }
+
+function startAutoSlide() {
+  slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+}
+function resetAutoSlide() {
+  clearInterval(slideInterval);
+  startAutoSlide();
+}
+
+// ===== CATEGORIES =====
+function renderCategories() {
+  const grid = document.getElementById('catGrid');
+  const categories = buildCategoryList();
+  grid.innerHTML = categories.map(cat => {
+    return `
+      <div class="cat-card reveal" onclick="filterAndGo('${cat.name}')">
+        <div class="cat-icon">${cat.icon}</div>
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-count">${cat.count} item${cat.count === 1 ? '' : 's'}</div>
+      </div>
+    `;
+  }).join('');
+  setupScrollReveal();
+}
+
+// ===== CAROUSEL =====
+const carouselPatterns = ['rect','sq-lg','rect','sq-sm'];
+function renderCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const allProducts = [...products, ...products]; // duplicate for infinite loop
+  let html = '';
+  allProducts.forEach((p, i) => {
+    const cls = carouselPatterns[i % 4];
+    html += `
+      <div class="carousel-card ${cls}" onclick="showDetail(${p.id})">
+        <div class="product-img-wrap">
+          ${p.image ? `<img class="carousel-card-image" src="${p.image}" alt="${p.name}">` : `<div class="product-img-placeholder">${p.icon}</div>`}
+          <div class="product-actions">
+            <button class="action-btn" onclick="event.stopPropagation();toggleWishlist(${p.id})" title="Wishlist" id="wbtn-${i}">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge==='new'?'New':p.badge==='sale'?'Sale':p.badge}</div>` : ''}
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">
+            <span class="price-current">₹${p.price.toLocaleString('en-IN')}</span>
+            <span class="price-original">₹${p.original.toLocaleString('en-IN')}</span>
+            <span class="price-discount">${Math.round((1-p.price/p.original)*100)}% off</span>
+          </div>
+          <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(${p.id})">Add to Bag</button>
+        </div>
+      </div>
+    `;
+  });
+  track.innerHTML = html;
+}
+
+// ===== ARRIVALS =====
+function renderArrivals() {
+  const grid = document.getElementById('arrivalsGrid');
+  grid.innerHTML = newArrivals.map((a,i) => `
+    <div class="arrival-card reveal reveal-delay-${i+1}" onclick="${a.soon ? '' : 'showPage(\'listing\')'}">
+      <div class="arrival-img">${a.icon}</div>
+      <div class="arrival-info">
+        <div class="arrival-tag tag-${a.tag}">${a.tag === 'new' ? 'New Arrival' : 'Coming Soon'}</div>
+        <div class="arrival-name">${a.name}</div>
+        <div class="arrival-price">${a.price}</div>
+        <button class="notify-btn" onclick="event.stopPropagation();showToast('${a.soon ? 'You\'ll be notified when it launches! 🔔' : 'Added to bag! 🛍️'}')">
+          ${a.soon ? 'Notify Me' : 'Shop Now'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== PRODUCT LISTING =====
+function renderCatFilters() {
+  const el = document.getElementById('catFilters');
+  const categoryNames = ['All', ...buildCategoryList().map(c => c.name)];
+  el.innerHTML = categoryNames.map(c => `
+    <div class="filter-opt ${c === activeCategory ? 'checked' : ''}" onclick="setCatFilter('${c}')">
+      <div class="filter-check"></div>${c}
+    </div>
+  `).join('');
+}
+
+function setCatFilter(cat) {
+  activeCategory = cat;
+  document.getElementById('listing-title').textContent = cat === 'All' ? 'All Products' : cat;
+  document.getElementById('listing-breadcrumb').textContent = cat === 'All' ? 'All Products' : cat;
+  renderCatFilters();
+  renderProducts(getFilteredProducts());
+}
+
+function getFilteredProducts() {
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  return products.filter(p => {
+    const catMatch = activeCategory === 'All' || p.category === activeCategory;
+    const searchMatch = !search || p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search);
+    return catMatch && searchMatch;
+  });
+}
+
+function filterProducts() {
+  renderProducts(getFilteredProducts());
+}
+
+function sortProducts(val) {
+  let sorted = [...getFilteredProducts()];
+  if(val === 'Price: Low to High') sorted.sort((a,b) => a.price - b.price);
+  else if(val === 'Price: High to Low') sorted.sort((a,b) => b.price - a.price);
+  else if(val === 'Newest First') sorted.reverse();
+  renderProducts(sorted);
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  const countEl = document.getElementById('listing-result-count');
+  const totalEl = document.getElementById('listing-count');
+  if(countEl) countEl.textContent = `Showing ${list.length} products`;
+  if(totalEl) totalEl.textContent = list.length;
+  if(!grid) return;
+  if(list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--silver-deep);">
+      <div style="font-size:3rem;margin-bottom:1rem;">💍</div>
+      <p>No products found. Try a different search or category.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => productCardHTML(p)).join('');
+}
+
+function productCardHTML(p) {
+  const isWished = wishlist.some(w => w.id === p.id);
+  return `
+    <div class="product-card" onclick="showDetail(${p.id})">
+      <div class="product-img-wrap">
+        ${p.image ? `<img class="product-card-image" src="${p.image}" alt="${p.name}">` : `<div class="product-img-placeholder" style="height:260px;">${p.icon}</div>`}
+        <div class="product-actions">
+          <button class="action-btn ${isWished ? 'wishlisted' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id})" title="Wishlist">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="action-btn" onclick="event.stopPropagation();${p.stock === 0 ? 'showToast(\'Sorry, this item is out of stock.\')' : 'addToCart('+p.id+')'}" title="${p.stock === 0 ? 'Out of stock' : 'Add to cart'}">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </button>
+        </div>
+        ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge==='new'?'New':p.badge==='sale'?'Sale':p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-meta">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-stock">${p.stock === 0 ? '<span class="stock-badge out-of-stock">Out of stock</span>' : '<span class="stock-badge in-stock">In stock</span>'}</div>
+        <div class="product-price">
+          <span class="price-current">₹${p.price.toLocaleString('en-IN')}</span>
+          <span class="price-original">₹${p.original.toLocaleString('en-IN')}</span>
+          <span class="price-discount">${Math.round((1-p.price/p.original)*100)}% off</span>
+        </div>
+        <button class="add-cart-btn ${p.stock === 0 ? 'disabled' : ''}" ${p.stock === 0 ? 'disabled' : ''} onclick="event.stopPropagation();${p.stock === 0 ? 'showToast(\'Sorry, this item is out of stock.\')' : 'addToCart('+p.id+')'}">${p.stock === 0 ? 'Out of Stock' : 'Add to Bag'}</button>
+      </div>
+    </div>
+  `;
+}
+
+// ===== PRODUCT DETAIL =====
+function showDetail(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  showPage('detail');
+
+  const galleryMain = document.getElementById('galleryMain');
+  galleryMain.innerHTML = p.image ? `<img src="${p.image}" alt="${p.name}">` : p.icon;
+  document.querySelectorAll('.gallery-thumb').forEach(t => {
+    t.classList.remove('active');
+    t.onclick = function() { setThumb(this, this.textContent); };
+  });
+  document.querySelector('.gallery-thumb').classList.add('active');
+
+  const isWished = wishlist.some(w => w.id === p.id);
+  document.getElementById('detailInfo').innerHTML = `
+    <div class="detail-brand">Pankhudi Silver Jewellery</div>
+    <h1 class="detail-name">${p.name}</h1>
+    <div class="detail-meta">${p.category} • 925 Sterling Silver • Handcrafted</div>
+    <div class="detail-price-wrap">
+      <span class="detail-price">₹${p.price.toLocaleString('en-IN')}</span>
+      <span class="detail-price-orig">₹${p.original.toLocaleString('en-IN')}</span>
+      <span class="detail-discount">${Math.round((1-p.price/p.original)*100)}% OFF</span>
+    </div>
+
+    <div class="detail-divider"></div>
+    <p class="detail-desc">${p.desc} Made from premium 925 sterling silver, this piece is BIS hallmarked and hypoallergenic, making it perfect for daily wear or special occasions.</p>
+
+    ${p.category === 'Rings' ? `
+    <div class="size-label">Ring Size <span class="size-link">Size Guide →</span></div>
+    <div class="sizes">
+      <div class="size-btn size-btn unavail">4</div>
+      <div class="size-btn">6</div>
+      <div class="size-btn active">8</div>
+      <div class="size-btn">10</div>
+      <div class="size-btn">12</div>
+      <div class="size-btn">14</div>
+    </div>` : ''}
+
+    <div class="qty-wrap">
+      <div class="qty-label">Quantity</div>
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <div class="qty-num" id="qtyNum">1</div>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-primary" onclick="addToCart(${p.id})">Add to Shopping Bag</button>
+      <button class="btn-outline ${isWished ? 'wishlisted' : ''}" onclick="toggleWishlist(${p.id})" id="detail-wish-btn">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </div>
+
+    <div class="detail-divider"></div>
+    <div class="detail-features">
+      <div class="detail-feat">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>925 Certified</span>
+      </div>
+      <div class="detail-feat">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <span>Free Shipping</span>
+      </div>
+      <div class="detail-feat">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <span>Easy Returns</span>
+      </div>
+      <div class="detail-feat">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span>Fast Delivery</span>
+      </div>
+    </div>
+  `;
+
+  // Related products
+  const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0,3);
+  document.getElementById('relatedGrid').innerHTML = related.map(r => productCardHTML(r)).join('');
+}
+
+let qty = 1;
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  const el = document.getElementById('qtyNum');
+  if(el) el.textContent = qty;
+}
+
+function setThumb(el, icon) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('galleryMain').textContent = icon;
+}
+
+// ===== CART =====
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  const existing = cart.find(c => c.id === id);
+  if(existing) { existing.qty += 1; }
+  else { cart.push({...p, qty: 1}); }
+  updateCartCount();
+  showToast(`${p.name} added to bag! 🛍️`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartQty(id, d) {
+  const item = cart.find(c => c.id === id);
+  if(item) {
+    item.qty = Math.max(1, item.qty + d);
+    renderCart();
+  }
+}
+
+function clearCart() {
+  cart = [];
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s,c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function applyCoupon() {
+  const code = (document.getElementById('couponInput')?.value || document.getElementById('checkoutCoupon')?.value || '').toUpperCase();
+  if(code === 'PANKHUDI10') { couponDiscount = 10; couponApplied = true; showToast('Coupon applied! 10% off 🎉'); renderCart(); renderCheckoutSummary(); }
+  else if(code === 'SILVER20') { couponDiscount = 20; couponApplied = true; showToast('Coupon applied! 20% off 🎉'); renderCart(); renderCheckoutSummary(); }
+  else { showToast('Invalid coupon code'); }
+}
+
+function getCartTotals() {
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const discount = couponApplied ? Math.round(subtotal * couponDiscount / 100) : 0;
+  const shipping = subtotal > 999 ? 0 : 99;
+  const total = subtotal - discount + shipping;
+  return { subtotal, discount, shipping, total };
+}
+
+function renderCart() {
+  const el = document.getElementById('cartItems');
+  const sum = document.getElementById('cartSummary');
+  if(!el) return;
+
+  if(cart.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:4rem;color:var(--silver-deep);">
+      <div style="font-size:4rem;margin-bottom:1rem;">🛍️</div>
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:0.5rem;">Your bag is empty</h3>
+      <p style="font-size:0.85rem;margin-bottom:1.5rem;">Add some beautiful jewellery to get started.</p>
+      <button class="btn-primary" style="width:auto;padding:0.8rem 2rem;" onclick="showPage('listing')">Start Shopping</button>
+    </div>`;
+    if(sum) sum.innerHTML = `<div class="summary-row"><span>Total</span><span>₹0</span></div>`;
+    return;
+  }
+
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.icon}</div>
+      <div class="cart-item-details">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">${item.category} • 925 Sterling Silver</div>
+        <div class="cart-item-controls">
+          <div class="cart-qty">
+            <button onclick="updateCartQty(${item.id},-1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="updateCartQty(${item.id},1)">+</button>
+          </div>
+          <span class="cart-remove" onclick="removeFromCart(${item.id})">Remove</span>
+        </div>
+      </div>
+      <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+
+  const t = getCartTotals();
+  if(sum) sum.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><span>₹${t.subtotal.toLocaleString('en-IN')}</span></div>
+    ${t.discount > 0 ? `<div class="summary-row discount"><span>Discount (${couponDiscount}%)</span><span>−₹${t.discount.toLocaleString('en-IN')}</span></div>` : ''}
+    <div class="summary-row"><span>Shipping</span><span>${t.shipping === 0 ? 'FREE' : '₹'+t.shipping}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹${t.total.toLocaleString('en-IN')}</span></div>
+  `;
+}
+
+function renderCheckoutSummary() {
+  const itemsEl = document.getElementById('checkoutOrderItems');
+  const sumEl = document.getElementById('checkoutSummary');
+  if(!itemsEl) return;
+  const t = getCartTotals();
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="order-item">
+      <div class="order-item-img">${item.icon}</div>
+      <div><div class="order-item-name">${item.name}</div><div class="order-item-meta">Qty: ${item.qty}</div></div>
+      <div class="order-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+  if(sumEl) sumEl.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><span>₹${t.subtotal.toLocaleString('en-IN')}</span></div>
+    ${t.discount > 0 ? `<div class="summary-row discount"><span>Discount</span><span>−₹${t.discount.toLocaleString('en-IN')}</span></div>` : ''}
+    <div class="summary-row"><span>Shipping</span><span>${t.shipping === 0 ? 'FREE' : '₹'+t.shipping}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹${t.total.toLocaleString('en-IN')}</span></div>
+  `;
+}
+
+function renderPaymentSummary() {
+  const itemsEl = document.getElementById('paymentOrderItems');
+  const sumEl = document.getElementById('paymentSummary');
+  const payTotal = document.getElementById('payTotal');
+  if(!itemsEl) return;
+  const t = getCartTotals();
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="order-item">
+      <div class="order-item-img">${item.icon}</div>
+      <div><div class="order-item-name">${item.name}</div><div class="order-item-meta">Qty: ${item.qty}</div></div>
+      <div class="order-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+  if(sumEl) sumEl.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><span>₹${t.subtotal.toLocaleString('en-IN')}</span></div>
+    ${t.discount > 0 ? `<div class="summary-row discount"><span>Discount</span><span>−₹${t.discount.toLocaleString('en-IN')}</span></div>` : ''}
+    <div class="summary-row"><span>Shipping</span><span>${t.shipping === 0 ? 'FREE' : '₹'+t.shipping}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹${t.total.toLocaleString('en-IN')}</span></div>
+  `;
+  if(payTotal) payTotal.textContent = t.total.toLocaleString('en-IN');
+}
+
+// ===== WISHLIST =====
+function toggleWishlist(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  const idx = wishlist.findIndex(w => w.id === id);
+  if(idx > -1) { wishlist.splice(idx, 1); showToast('Removed from wishlist'); }
+  else { wishlist.push(p); showToast(`${p.name} saved to wishlist ♥`); }
+  document.getElementById('wishlist-count').textContent = wishlist.length;
+  renderProducts(getFilteredProducts());
+}
+
+function renderWishlist() {
+  const grid = document.getElementById('wishlistGrid');
+  const count = document.getElementById('wishlist-items-count');
+  if(!grid) return;
+  count.textContent = `${wishlist.length} item${wishlist.length !== 1 ? 's' : ''} saved`;
+  if(wishlist.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--silver-deep);">
+      <div style="font-size:4rem;margin-bottom:1rem;">♥</div>
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:0.5rem;">No saved items</h3>
+      <p style="font-size:0.85rem;margin-bottom:1.5rem;">Heart your favourites while you browse.</p>
+      <button class="btn-primary" style="width:auto;padding:0.8rem 2rem;" onclick="showPage('listing')">Browse Collection</button>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = wishlist.map(p => productCardHTML(p)).join('');
+}
+
+// ===== PAYMENT =====
+function selectPayMethod(btn, method) {
+  document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['upi','card','netbanking','wallet'].forEach(m => {
+    const el = document.getElementById(m+'-section');
+    if(el) el.style.display = m === method ? 'block' : 'none';
+  });
+}
+
+function confirmPayment() {
+  const t = getCartTotals();
+  if(cart.length === 0) { showToast('Your cart is empty!'); return; }
+  // Simulate payment
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  overlay.innerHTML = `
+    <div style="background:#fff;padding:3rem;text-align:center;max-width:420px;width:90%;animation:slideUp 0.4s ease;">
+      <div style="font-size:4rem;margin-bottom:1rem;">✅</div>
+      <h2 style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:0.5rem;">Order Confirmed!</h2>
+      <p style="font-size:0.85rem;color:var(--charcoal-light);margin-bottom:1rem;">Thank you for shopping with Pankhudi Silver.<br>Your order of <strong>₹${t.total.toLocaleString('en-IN')}</strong> has been placed.</p>
+      <p style="font-size:0.75rem;color:var(--silver-deep);margin-bottom:2rem;">Order ID: PSJ${Date.now().toString().slice(-8)}<br>You'll receive a confirmation on WhatsApp shortly.</p>
+      <button class="btn-primary" style="width:100%;padding:0.9rem;" onclick="this.closest('[style]').remove();cart=[];updateCartCount();showPage('home');">Continue Shopping</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== SCROLL REVEAL =====
+function setupScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// Filter opts click
+document.addEventListener('click', e => {
+  const opt = e.target.closest('.filter-opt');
+  if(opt && !opt.closest('#catFilters')) {
+    opt.classList.toggle('checked');
+  }
+});
+</script>
+
+</body>
+</html>

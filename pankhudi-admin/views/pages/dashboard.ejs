@@ -1,0 +1,203 @@
+<%- include('../partials/header') %>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card stat-gold">
+      <div class="stat-icon"><i class="bi bi-box-seam-fill"></i></div>
+      <div class="stat-body">
+        <div class="stat-value"><%= totalProducts %></div>
+        <div class="stat-label">Total Products</div>
+      </div>
+      <div class="stat-footer"><a href="/admin/products">View all <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card stat-silver">
+      <div class="stat-icon"><i class="bi bi-bag-fill"></i></div>
+      <div class="stat-body">
+        <div class="stat-value"><%= totalOrders %></div>
+        <div class="stat-label">Total Orders</div>
+      </div>
+      <div class="stat-footer"><a href="/admin/orders">View all <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card stat-emerald">
+      <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+      <div class="stat-body">
+        <div class="stat-value">₹<%= Number(totalRevenue).toLocaleString('en-IN') %></div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-footer"><a href="/admin/reports">View report <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card stat-rose">
+      <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+      <div class="stat-body">
+        <div class="stat-value"><%= totalCustomers %></div>
+        <div class="stat-label">Customers</div>
+      </div>
+      <div class="stat-footer"><a href="/admin/customers">View all <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Revenue Chart -->
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-graph-up-arrow me-2"></i>Revenue Overview (Last 6 Months)</h6>
+      </div>
+      <div class="panel-body">
+        <canvas id="revenueChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Low Stock Alert -->
+  <div class="col-xl-4">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Low Stock Alert</h6>
+        <a href="/admin/inventory" class="panel-link">View All</a>
+      </div>
+      <div class="panel-body p-0">
+        <% if (lowStockProducts.length === 0) { %>
+          <div class="empty-state py-4"><i class="bi bi-check-circle text-success fs-3"></i><p class="mt-2 text-muted">All products well stocked!</p></div>
+        <% } else { %>
+          <% lowStockProducts.forEach(p => { %>
+            <div class="stock-item">
+              <div class="stock-info">
+                <span class="stock-name"><%= p.name.substring(0, 28) %><%= p.name.length > 28 ? '...' : '' %></span>
+                <span class="stock-sku text-muted"><%= p.sku %></span>
+              </div>
+              <div class="stock-badge">
+                <span class="badge <%= p.stock === 0 ? 'bg-danger' : 'bg-warning text-dark' %>">
+                  <%= p.stock === 0 ? 'Out' : p.stock + ' left' %>
+                </span>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recent Orders -->
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-clock-history me-2"></i>Recent Orders</h6>
+        <a href="/admin/orders" class="panel-link">View All</a>
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentOrders.forEach(order => { %>
+              <tr>
+                <td><strong><%= order.order_number %></strong></td>
+                <td><%= order.customer_name %></td>
+                <td><%= order.item_count %></td>
+                <td>₹<%= Number(order.total).toLocaleString('en-IN') %></td>
+                <td>
+                  <span class="status-badge status-<%= order.order_status %>">
+                    <%= order.order_status.charAt(0).toUpperCase() + order.order_status.slice(1) %>
+                  </span>
+                </td>
+                <td><a href="/admin/orders/<%= order.id %>" class="btn btn-sm btn-outline-secondary py-0"><i class="bi bi-eye"></i></a></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Products -->
+  <div class="col-xl-4">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-trophy-fill text-warning me-2"></i>Top Products</h6>
+      </div>
+      <div class="panel-body p-0">
+        <% topProducts.forEach((p, i) => { %>
+          <div class="top-product-item">
+            <div class="top-rank"><%= i + 1 %></div>
+            <div class="top-info">
+              <div class="top-name"><%= p.name.substring(0, 30) %><%= p.name.length > 30 ? '...' : '' %></div>
+              <div class="top-meta"><%= p.sold %> sold · ₹<%= Number(p.revenue).toLocaleString('en-IN') %></div>
+            </div>
+          </div>
+        <% }) %>
+        <% if (!topProducts.length) { %>
+          <div class="empty-state py-4 text-center text-muted">No sales data yet</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const months = <%- JSON.stringify(monthlySales.map(m => m.month)) %>;
+const revenues = <%- JSON.stringify(monthlySales.map(m => m.revenue)) %>;
+const orders = <%- JSON.stringify(monthlySales.map(m => m.orders)) %>;
+document.addEventListener('DOMContentLoaded', () => {
+  const ctx = document.getElementById('revenueChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [{
+        label: 'Revenue (₹)',
+        data: revenues,
+        borderColor: '#b8972a',
+        backgroundColor: 'rgba(184,151,42,0.08)',
+        borderWidth: 2.5,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#b8972a',
+        pointRadius: 5
+      }, {
+        label: 'Orders',
+        data: orders,
+        borderColor: '#9b8db8',
+        backgroundColor: 'rgba(155,141,184,0.08)',
+        borderWidth: 2,
+        tension: 0.4,
+        fill: false,
+        pointBackgroundColor: '#9b8db8',
+        pointRadius: 4,
+        yAxisID: 'y1'
+      }]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        y: { ticks: { callback: v => '₹' + v.toLocaleString('en-IN') } },
+        y1: { position: 'right', grid: { drawOnChartArea: false } }
+      }
+    }
+  });
+});
+</script>
+
+<%- include('../partials/footer') %>

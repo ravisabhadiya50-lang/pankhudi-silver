@@ -1,0 +1,140 @@
+<%- include('../../partials/header') %>
+
+<div class="row g-4">
+  <!-- Add Category -->
+  <div class="col-xl-4">
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-plus-circle me-2"></i>Add Category</h6></div>
+      <div class="panel-body">
+        <form id="addCategoryForm">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Category Name <span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control" required placeholder="e.g. Rings">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea name="description" class="form-control" rows="2" placeholder="Brief description..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Sort Order</label>
+            <input type="number" name="sort_order" class="form-control" value="0" min="0">
+          </div>
+          <div class="mb-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="is_active" id="add_active" checked>
+              <label class="form-check-label" for="add_active">Active</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold w-100"><i class="bi bi-plus-lg me-2"></i>Add Category</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories List -->
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-tag-fill me-2"></i>Categories <span class="badge bg-secondary ms-2"><%= categories.length %></span></h6>
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr><th>Name</th><th>Slug</th><th>Products</th><th>Order</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <% categories.forEach(cat => { %>
+              <tr id="cat-row-<%= cat.id %>">
+                <td><strong><%= cat.name %></strong><% if (cat.description) { %><br><small class="text-muted"><%= cat.description.substring(0, 50) %></small><% } %></td>
+                <td><code><%= cat.slug %></code></td>
+                <td><span class="badge bg-light text-dark border"><%= cat.product_count %> products</span></td>
+                <td><%= cat.sort_order %></td>
+                <td><span class="badge <%= cat.is_active ? 'bg-success' : 'bg-secondary' %>"><%= cat.is_active ? 'Active' : 'Inactive' %></span></td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn btn-sm btn-outline-primary" onclick="editCategory(<%= JSON.stringify(cat).replace(/"/g, '&quot;') %>)"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteCategory(<%= cat.id %>, '<%= cat.name %>', <%= cat.product_count %>)"><i class="bi bi-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <% }) %>
+              <% if (!categories.length) { %>
+              <tr><td colspan="6" class="text-center py-4 text-muted">No categories yet. Add your first category!</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Edit Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="editCategoryForm">
+          <input type="hidden" id="edit_id">
+          <div class="mb-3"><label class="form-label fw-semibold">Name <span class="text-danger">*</span></label><input type="text" id="edit_name" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label fw-semibold">Description</label><textarea id="edit_desc" class="form-control" rows="2"></textarea></div>
+          <div class="mb-3"><label class="form-label fw-semibold">Sort Order</label><input type="number" id="edit_sort" class="form-control" min="0"></div>
+          <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="edit_active"><label class="form-check-label" for="edit_active">Active</label></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold" onclick="updateCategory()"><i class="bi bi-check-lg me-2"></i>Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('addCategoryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const data = Object.fromEntries(form);
+  data.is_active = document.getElementById('add_active').checked ? '1' : '0';
+  const res = await fetch('/admin/categories', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+  const json = await res.json();
+  if (json.success) { showToast(json.message, 'success'); setTimeout(() => location.reload(), 800); }
+  else showToast(json.message, 'danger');
+});
+
+function editCategory(cat) {
+  document.getElementById('edit_id').value = cat.id;
+  document.getElementById('edit_name').value = cat.name;
+  document.getElementById('edit_desc').value = cat.description || '';
+  document.getElementById('edit_sort').value = cat.sort_order || 0;
+  document.getElementById('edit_active').checked = !!cat.is_active;
+  new bootstrap.Modal(document.getElementById('editModal')).show();
+}
+
+async function updateCategory() {
+  const id = document.getElementById('edit_id').value;
+  const data = {
+    name: document.getElementById('edit_name').value,
+    description: document.getElementById('edit_desc').value,
+    sort_order: document.getElementById('edit_sort').value,
+    is_active: document.getElementById('edit_active').checked ? '1' : '0'
+  };
+  const res = await fetch(`/admin/categories/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+  const json = await res.json();
+  if (json.success) { showToast(json.message, 'success'); setTimeout(() => location.reload(), 800); }
+  else showToast(json.message, 'danger');
+}
+
+async function deleteCategory(id, name, productCount) {
+  if (productCount > 0) return showToast(`Cannot delete "${name}". It has ${productCount} products assigned.`, 'warning');
+  if (!confirm(`Delete category "${name}"?`)) return;
+  const res = await fetch(`/admin/categories/${id}`, { method: 'DELETE' });
+  const json = await res.json();
+  if (json.success) { document.getElementById(`cat-row-${id}`)?.remove(); showToast(json.message, 'success'); }
+  else showToast(json.message, 'danger');
+}
+</script>
+
+<%- include('../../partials/footer') %>

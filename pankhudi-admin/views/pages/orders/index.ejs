@@ -1,0 +1,81 @@
+<%- include('../../partials/header') %>
+
+<div class="filter-bar mb-4">
+  <form action="/admin/orders" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" value="<%= search %>" class="form-control" placeholder="Order #, customer name or email...">
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select name="status" class="form-select">
+        <option value="">All Statuses</option>
+        <% ['pending','confirmed','processing','shipped','delivered','cancelled','returned'].forEach(s => { %>
+          <option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s.charAt(0).toUpperCase() + s.slice(1) %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-4 d-flex gap-2">
+      <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-funnel me-1"></i>Filter</button>
+      <a href="/admin/orders" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </form>
+</div>
+
+<div class="card-panel">
+  <div class="panel-header">
+    <h6 class="panel-title"><i class="bi bi-bag-fill me-2"></i>Orders <span class="badge bg-secondary ms-2"><%= total %></span></h6>
+  </div>
+  <div class="panel-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+          <tr>
+            <td><strong><%= o.order_number %></strong></td>
+            <td>
+              <div><%= o.customer_name %></div>
+              <small class="text-muted"><%= o.customer_email %></small>
+            </td>
+            <td><%= moment(o.created_at).format('DD MMM YYYY') %><br><small class="text-muted"><%= moment(o.created_at).format('HH:mm') %></small></td>
+            <td><span class="badge bg-light text-dark border"><%= o.item_count %> items</span></td>
+            <td><strong>₹<%= Number(o.total).toLocaleString('en-IN') %></strong></td>
+            <td>
+              <span class="badge <%= o.payment_status === 'paid' ? 'bg-success' : o.payment_status === 'failed' ? 'bg-danger' : 'bg-warning text-dark' %>">
+                <%= o.payment_status %>
+              </span>
+              <br><small class="text-muted"><%= o.payment_method.toUpperCase() %></small>
+            </td>
+            <td><span class="status-badge status-<%= o.order_status %>"><%= o.order_status.charAt(0).toUpperCase() + o.order_status.slice(1) %></span></td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/admin/orders/<%= o.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                <a href="/admin/orders/<%= o.id %>/invoice" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-receipt"></i></a>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (!orders.length) { %>
+          <tr><td colspan="8" class="text-center py-5 text-muted"><i class="bi bi-bag fs-2 d-block mb-2"></i>No orders found</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <% if (totalPages > 1) { %>
+    <div class="d-flex justify-content-between align-items-center p-3 border-top">
+      <small class="text-muted">Page <%= currentPage %> of <%= totalPages %></small>
+      <nav><ul class="pagination pagination-sm mb-0">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= i === currentPage ? 'active' : '' %>"><a class="page-link" href="?page=<%= i %>&search=<%= search %>&status=<%= status %>"><%= i %></a></li>
+        <% } %>
+      </ul></nav>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

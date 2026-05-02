@@ -1,0 +1,136 @@
+<%- include('../../partials/header') %>
+
+<% const successMsg = (typeof query !== 'undefined' && query && query.success) ? query.success : null; %>
+
+<% if (locals.success) { %>
+<div class="alert alert-success alert-dismissible fade show"><i class="bi bi-check-circle-fill me-2"></i><%= locals.success %><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+<% } %>
+
+<!-- Filter Bar -->
+<div class="filter-bar mb-4">
+  <form action="/admin/products" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" value="<%= search %>" class="form-control" placeholder="Search by name, SKU, barcode...">
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">All Categories</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c.id %>" <%= category == c.id ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="status" class="form-select">
+        <option value="">All Status</option>
+        <option value="1" <%= status === '1' ? 'selected' : '' %>>Active</option>
+        <option value="0" <%= status === '0' ? 'selected' : '' %>>Inactive</option>
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-funnel me-1"></i>Filter</button>
+      <a href="/admin/products" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i></a>
+      <a href="/admin/products/add" class="btn btn-gold"><i class="bi bi-plus-lg me-1"></i>Add</a>
+    </div>
+  </form>
+</div>
+
+<!-- Products Table -->
+<div class="card-panel">
+  <div class="panel-header">
+    <h6 class="panel-title"><i class="bi bi-box-seam-fill me-2"></i>Products <span class="badge bg-secondary ms-2"><%= total %></span></h6>
+    <div class="d-flex gap-2">
+      <a href="/admin/products/barcode" class="btn btn-sm btn-outline-secondary"><i class="bi bi-upc-scan me-1"></i>Barcodes</a>
+    </div>
+  </div>
+  <div class="panel-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th width="60">Image</th>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th width="100">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(p => { %>
+          <tr>
+            <td>
+              <% if (p.primary_image) { %>
+                <img src="<%= p.primary_image %>" class="product-thumb" alt="<%= p.name %>">
+              <% } else { %>
+                <div class="product-thumb-placeholder"><i class="bi bi-gem"></i></div>
+              <% } %>
+            </td>
+            <td>
+              <div class="fw-semibold"><%= p.name %></div>
+              <% if (p.barcode) { %><small class="text-muted"><i class="bi bi-upc me-1"></i><%= p.barcode %></small><% } %>
+            </td>
+            <td><code><%= p.sku %></code></td>
+            <td><span class="badge bg-light text-dark border"><%= p.category_name || '—' %></span></td>
+            <td>
+              <div>₹<%= Number(p.price).toLocaleString('en-IN') %></div>
+              <% if (p.discount_price) { %><small class="text-success">₹<%= Number(p.discount_price).toLocaleString('en-IN') %></small><% } %>
+            </td>
+            <td>
+              <span class="badge <%= p.stock === 0 ? 'bg-danger' : p.stock <= p.low_stock_threshold ? 'bg-warning text-dark' : 'bg-success' %>">
+                <%= p.stock %>
+              </span>
+            </td>
+            <td>
+              <span class="badge <%= p.is_active ? 'bg-success' : 'bg-secondary' %>">
+                <%= p.is_active ? 'Active' : 'Inactive' %>
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-1">
+                <a href="/admin/products/edit/<%= p.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(<%= p.id %>, '<%= p.name.replace(/'/g, "\\'") %>')"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+          <% if (!products.length) { %>
+          <tr><td colspan="8" class="text-center py-5 text-muted"><i class="bi bi-box-seam fs-2 d-block mb-2"></i>No products found</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <!-- Pagination -->
+    <% if (totalPages > 1) { %>
+    <div class="d-flex justify-content-between align-items-center p-3 border-top">
+      <small class="text-muted">Showing page <%= currentPage %> of <%= totalPages %> (<%= total %> products)</small>
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          <% for (let i = 1; i <= totalPages; i++) { %>
+            <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+              <a class="page-link" href="?page=<%= i %>&search=<%= search %>&category=<%= category %>&status=<%= status %>"><%= i %></a>
+            </li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<script>
+async function deleteProduct(id, name) {
+  if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+  const res = await fetch(`/admin/products/delete/${id}`, { method: 'DELETE' });
+  const data = await res.json();
+  if (data.success) { showToast(data.message, 'success'); setTimeout(() => location.reload(), 1000); }
+  else showToast(data.message, 'danger');
+}
+</script>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,64 @@
+<%- include('../../partials/header') %>
+
+<div class="filter-bar mb-4">
+  <form action="/admin/customers" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" value="<%= search %>" class="form-control" placeholder="Search by name, email or phone...">
+      </div>
+    </div>
+    <div class="col-md-6 d-flex gap-2">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
+      <a href="/admin/customers" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i></a>
+    </div>
+  </form>
+</div>
+
+<div class="card-panel">
+  <div class="panel-header">
+    <h6 class="panel-title"><i class="bi bi-people-fill me-2"></i>Customers <span class="badge bg-secondary ms-2"><%= total %></span></h6>
+  </div>
+  <div class="panel-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr><th>Customer</th><th>Phone</th><th>City</th><th>Orders</th><th>Total Spent</th><th>Joined</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% customers.forEach(c => { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="customer-avatar"><%= c.name.charAt(0).toUpperCase() %></div>
+                <div><div class="fw-semibold"><%= c.name %></div><small class="text-muted"><%= c.email %></small></div>
+              </div>
+            </td>
+            <td><%= c.phone || '—' %></td>
+            <td><%= c.city ? c.city + ', ' + (c.state || '') : '—' %></td>
+            <td><span class="badge bg-light text-dark border"><%= c.order_count %> orders</span></td>
+            <td><strong>₹<%= Number(c.total_spent).toLocaleString('en-IN') %></strong></td>
+            <td><small><%= moment(c.created_at).format('DD MMM YYYY') %></small></td>
+            <td><a href="/admin/customers/<%= c.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+          </tr>
+          <% }) %>
+          <% if (!customers.length) { %>
+          <tr><td colspan="7" class="text-center py-5 text-muted"><i class="bi bi-people fs-2 d-block mb-2"></i>No customers found</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <% if (totalPages > 1) { %>
+    <div class="d-flex justify-content-between align-items-center p-3 border-top">
+      <small class="text-muted">Page <%= currentPage %> of <%= totalPages %></small>
+      <nav><ul class="pagination pagination-sm mb-0">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= i === currentPage ? 'active' : '' %>"><a class="page-link" href="?page=<%= i %>&search=<%= search %>"><%= i %></a></li>
+        <% } %>
+      </ul></nav>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

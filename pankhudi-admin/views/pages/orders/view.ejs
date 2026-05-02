@@ -1,0 +1,106 @@
+<%- include('../../partials/header') %>
+
+<div class="row g-4">
+  <div class="col-xl-8">
+    <!-- Order Items -->
+    <div class="card-panel mb-4">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-bag me-2"></i>Order <%= order.order_number %></h6>
+        <div class="d-flex gap-2">
+          <a href="/admin/orders/<%= order.id %>/invoice" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-receipt me-1"></i>Invoice</a>
+          <a href="/admin/orders" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+      </div>
+      <div class="panel-body p-0">
+        <table class="table mb-0">
+          <thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            <% items.forEach(item => { %>
+            <tr>
+              <td><%= item.product_name %></td>
+              <td><code><%= item.product_sku || '—' %></code></td>
+              <td>₹<%= Number(item.price).toLocaleString('en-IN') %></td>
+              <td><%= item.quantity %></td>
+              <td><strong>₹<%= Number(item.subtotal).toLocaleString('en-IN') %></strong></td>
+            </tr>
+            <% }) %>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4" class="text-end">Subtotal</td><td>₹<%= Number(order.subtotal).toLocaleString('en-IN') %></td></tr>
+            <% if (order.discount > 0) { %><tr><td colspan="4" class="text-end text-success">Discount</td><td class="text-success">-₹<%= Number(order.discount).toLocaleString('en-IN') %></td></tr><% } %>
+            <% if (order.shipping_charge > 0) { %><tr><td colspan="4" class="text-end">Shipping</td><td>₹<%= Number(order.shipping_charge).toLocaleString('en-IN') %></td></tr><% } %>
+            <tr class="table-active"><td colspan="4" class="text-end fw-bold">Total</td><td class="fw-bold fs-5">₹<%= Number(order.total).toLocaleString('en-IN') %></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- Shipping Address -->
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-geo-alt me-2"></i>Shipping Address</h6></div>
+      <div class="panel-body">
+        <p class="mb-1"><strong><%= order.customer_name %></strong></p>
+        <p class="mb-1"><%= order.shipping_address %></p>
+        <p class="mb-1"><%= order.shipping_city %>, <%= order.shipping_state %> - <%= order.shipping_pincode %></p>
+        <p class="mb-0"><i class="bi bi-phone me-1"></i><%= order.customer_phone || '—' %></p>
+        <p class="mb-0"><i class="bi bi-envelope me-1"></i><%= order.customer_email %></p>
+        <% if (order.notes) { %><div class="alert alert-info mt-3 mb-0"><i class="bi bi-chat-left-text me-2"></i><strong>Note:</strong> <%= order.notes %></div><% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-xl-4">
+    <!-- Update Status -->
+    <div class="card-panel mb-4">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-arrow-repeat me-2"></i>Update Status</h6></div>
+      <div class="panel-body">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Order Status</label>
+          <select id="orderStatus" class="form-select">
+            <% ['pending','confirmed','processing','shipped','delivered','cancelled','returned'].forEach(s => { %>
+              <option value="<%= s %>" <%= order.order_status === s ? 'selected' : '' %>><%= s.charAt(0).toUpperCase() + s.slice(1) %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Payment Status</label>
+          <select id="paymentStatus" class="form-select">
+            <% ['pending','paid','failed','refunded'].forEach(s => { %>
+              <option value="<%= s %>" <%= order.payment_status === s ? 'selected' : '' %>><%= s.charAt(0).toUpperCase() + s.slice(1) %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button class="btn btn-gold w-100" onclick="updateStatus()"><i class="bi bi-check-lg me-2"></i>Update Status</button>
+      </div>
+    </div>
+
+    <!-- Order Info -->
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-info-circle me-2"></i>Order Info</h6></div>
+      <div class="panel-body">
+        <table class="table table-sm mb-0">
+          <tr><td class="text-muted">Order Date</td><td class="fw-semibold"><%= moment(order.created_at).format('DD MMM YYYY, HH:mm') %></td></tr>
+          <tr><td class="text-muted">Payment</td><td><span class="badge bg-light text-dark border"><%= order.payment_method.toUpperCase() %></span></td></tr>
+          <tr><td class="text-muted">Payment Status</td><td><span class="badge <%= order.payment_status === 'paid' ? 'bg-success' : 'bg-warning text-dark' %>"><%= order.payment_status %></span></td></tr>
+          <tr><td class="text-muted">Order Status</td><td><span class="status-badge status-<%= order.order_status %>"><%= order.order_status %></span></td></tr>
+          <tr><td class="text-muted">Updated</td><td><small><%= moment(order.updated_at).fromNow() %></small></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function updateStatus() {
+  const res = await fetch('/admin/orders/<%= order.id %>/status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ order_status: document.getElementById('orderStatus').value, payment_status: document.getElementById('paymentStatus').value })
+  });
+  const data = await res.json();
+  showToast(data.message, data.success ? 'success' : 'danger');
+}
+</script>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,156 @@
+<%- include('../../partials/header') %>
+
+<div class="row g-4">
+  <div class="col-xl-4">
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-upc-scan me-2"></i>Generate Barcode</h6></div>
+      <div class="panel-body">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Select Product</label>
+          <select id="productSelect" class="form-select" onchange="loadProduct()">
+            <option value="">— Select Product —</option>
+            <% products.forEach(p => { %>
+              <option value="<%= p.sku %>" data-name="<%= p.name %>" data-barcode="<%= p.barcode || p.sku %>"><%= p.name %> (<%= p.sku %>)</option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Custom Barcode Value</label>
+          <input type="text" id="barcodeValue" class="form-control" placeholder="Enter SKU or barcode" oninput="renderBarcode(this.value)">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Format</label>
+          <select id="barcodeFormat" class="form-select" onchange="renderBarcode(document.getElementById('barcodeValue').value)">
+            <option value="CODE128">CODE128 (Recommended)</option>
+            <option value="EAN13">EAN-13</option>
+            <option value="CODE39">CODE39</option>
+            <option value="ITF14">ITF-14</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Label Text</label>
+          <input type="text" id="labelText" class="form-control" placeholder="Product name below barcode" oninput="renderBarcode(document.getElementById('barcodeValue').value)">
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-gold" onclick="downloadBarcode()"><i class="bi bi-download me-2"></i>Download SVG</button>
+          <button class="btn btn-outline-secondary" onclick="printBarcode()"><i class="bi bi-printer me-2"></i>Print Barcode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-eye me-2"></i>Preview</h6></div>
+      <div class="panel-body text-center py-5" id="barcodeContainer">
+        <div id="emptyState" class="text-muted">
+          <i class="bi bi-upc fs-1 d-block mb-3"></i>
+          <p>Select a product or enter a barcode value to preview</p>
+        </div>
+        <div id="barcodeDisplay" style="display:none;">
+          <p class="fw-semibold mb-3" id="productNameDisplay"></p>
+          <div class="barcode-wrapper d-inline-block border rounded p-3">
+            <svg id="barcodePreview"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Batch Print -->
+    <div class="card-panel mt-4">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-printer me-2"></i>Batch Print</h6></div>
+      <div class="panel-body">
+        <p class="text-muted small mb-3">Select multiple products to print all their barcodes at once.</p>
+        <div class="row g-2 mb-3">
+          <% products.forEach(p => { %>
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input batch-check" type="checkbox" value="<%= p.barcode || p.sku %>" data-name="<%= p.name %>" id="batch-<%= p.id %>">
+              <label class="form-check-label small" for="batch-<%= p.id %>"><%= p.name %> <code class="ms-1"><%= p.sku %></code></label>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <button class="btn btn-outline-primary" onclick="batchPrint()"><i class="bi bi-printer me-2"></i>Print Selected Barcodes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printFrame" style="display:none;"></div>
+
+<script>
+function loadProduct() {
+  const sel = document.getElementById('productSelect');
+  const opt = sel.options[sel.selectedIndex];
+  if (!sel.value) return;
+  const barcode = opt.dataset.barcode || sel.value;
+  const name = opt.dataset.name;
+  document.getElementById('barcodeValue').value = barcode;
+  document.getElementById('labelText').value = name;
+  renderBarcode(barcode, name);
+}
+
+function renderBarcode(val, label) {
+  if (!val) { document.getElementById('emptyState').style.display = ''; document.getElementById('barcodeDisplay').style.display = 'none'; return; }
+  const format = document.getElementById('barcodeFormat').value;
+  const lbl = label || document.getElementById('labelText').value;
+  try {
+    JsBarcode('#barcodePreview', val, {
+      format, width: 2.5, height: 100,
+      displayValue: true, fontSize: 14, margin: 12,
+      background: '#ffffff', lineColor: '#1a1a2e'
+    });
+    document.getElementById('productNameDisplay').textContent = lbl;
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('barcodeDisplay').style.display = '';
+  } catch(e) {
+    document.getElementById('productNameDisplay').textContent = '⚠️ Invalid barcode value for selected format';
+    document.getElementById('barcodeDisplay').style.display = '';
+  }
+}
+
+function downloadBarcode() {
+  const val = document.getElementById('barcodeValue').value;
+  if (!val) return alert('Enter a barcode value first');
+  const svg = document.getElementById('barcodePreview');
+  const source = '<?xml version="1.0" standalone="no"?>\r\n' + new XMLSerializer().serializeToString(svg);
+  const a = document.createElement('a');
+  a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+  a.download = val + '-barcode.svg';
+  a.click();
+}
+
+function printBarcode() {
+  const val = document.getElementById('barcodeValue').value;
+  if (!val) return alert('Enter a barcode value first');
+  const svg = document.getElementById('barcodePreview').outerHTML;
+  const label = document.getElementById('labelText').value;
+  openPrint(`<div style="text-align:center;padding:20px;font-family:sans-serif"><p style="font-weight:600;margin-bottom:10px">${label}</p>${svg}</div>`);
+}
+
+function batchPrint() {
+  const checked = [...document.querySelectorAll('.batch-check:checked')];
+  if (!checked.length) return alert('Select at least one product');
+  let html = '<div style="display:flex;flex-wrap:wrap;gap:16px;padding:16px;">';
+  checked.forEach(cb => {
+    const container = document.createElement('div');
+    const svg = document.createElement('svg');
+    container.appendChild(svg);
+    document.body.appendChild(container);
+    JsBarcode(svg, cb.value, { format: 'CODE128', width: 1.8, height: 70, displayValue: true, fontSize: 11, margin: 8, background: '#fff', lineColor: '#000' });
+    html += `<div style="text-align:center;border:1px solid #ddd;padding:10px;border-radius:6px;page-break-inside:avoid"><p style="font-size:10px;margin:0 0 6px;font-weight:600">${cb.dataset.name}</p>${svg.outerHTML}</div>`;
+    document.body.removeChild(container);
+  });
+  html += '</div>';
+  openPrint(html);
+}
+
+function openPrint(content) {
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Barcodes - Pankhudi Silver</title><style>body{margin:0;font-family:sans-serif}@media print{body{margin:0}}</style></head><body>${content}<script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`);
+  w.document.close();
+}
+</script>
+
+<%- include('../../partials/footer') %>

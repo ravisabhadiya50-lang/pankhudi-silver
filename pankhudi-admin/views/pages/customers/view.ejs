@@ -1,0 +1,65 @@
+<%- include('../../partials/header') %>
+
+<div class="row g-4">
+  <div class="col-xl-4">
+    <div class="card-panel mb-4">
+      <div class="panel-body text-center py-4">
+        <div class="customer-avatar-lg mx-auto mb-3"><%= customer.name.charAt(0).toUpperCase() %></div>
+        <h5 class="mb-1"><%= customer.name %></h5>
+        <p class="text-muted mb-3"><%= customer.email %></p>
+        <div class="d-flex justify-content-center gap-3">
+          <div class="text-center"><div class="fw-bold fs-5"><%= orders.length %></div><small class="text-muted">Orders</small></div>
+          <div class="vr"></div>
+          <div class="text-center"><div class="fw-bold fs-5">₹<%= Number(orders.reduce((s, o) => s + +o.total, 0)).toLocaleString('en-IN') %></div><small class="text-muted">Total Spent</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-person-lines-fill me-2"></i>Details</h6></div>
+      <div class="panel-body">
+        <table class="table table-sm mb-0">
+          <tr><td class="text-muted">Phone</td><td><%= customer.phone || '—' %></td></tr>
+          <tr><td class="text-muted">City</td><td><%= customer.city || '—' %></td></tr>
+          <tr><td class="text-muted">State</td><td><%= customer.state || '—' %></td></tr>
+          <tr><td class="text-muted">Pincode</td><td><%= customer.pincode || '—' %></td></tr>
+          <tr><td class="text-muted">Address</td><td><%= customer.address || '—' %></td></tr>
+          <tr><td class="text-muted">Joined</td><td><%= moment(customer.created_at).format('DD MMM YYYY') %></td></tr>
+          <tr><td class="text-muted">Status</td><td><span class="badge <%= customer.is_active ? 'bg-success' : 'bg-secondary' %>"><%= customer.is_active ? 'Active' : 'Inactive' %></span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-clock-history me-2"></i>Order History</h6>
+        <a href="/admin/customers" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <% orders.forEach(o => { %>
+              <tr>
+                <td><strong><%= o.order_number %></strong></td>
+                <td><%= moment(o.created_at).format('DD MMM YYYY') %></td>
+                <td><%= o.item_count %> items</td>
+                <td><strong>₹<%= Number(o.total).toLocaleString('en-IN') %></strong></td>
+                <td><span class="status-badge status-<%= o.order_status %>"><%= o.order_status %></span></td>
+                <td><a href="/admin/orders/<%= o.id %>" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+              </tr>
+              <% }) %>
+              <% if (!orders.length) { %>
+              <tr><td colspan="6" class="text-center py-4 text-muted">No orders yet</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

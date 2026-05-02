@@ -1,0 +1,139 @@
+<%- include('../../partials/header') %>
+
+<% if (lowStock.length > 0) { %>
+<div class="alert alert-warning alert-dismissible fade show mb-4">
+  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+  <strong><%= lowStock.length %> products</strong> are running low on stock!
+  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<% } %>
+
+<div class="row g-4">
+  <div class="col-xl-8">
+    <div class="card-panel">
+      <div class="panel-header">
+        <h6 class="panel-title"><i class="bi bi-archive-fill me-2"></i>Stock Levels</h6>
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Stock</th><th>Alert At</th><th>Actions</th></tr></thead>
+            <tbody>
+              <% products.forEach(p => { %>
+              <tr class="<%= p.stock === 0 ? 'table-danger' : p.stock <= p.low_stock_threshold ? 'table-warning' : '' %>">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <% if (p.primary_image) { %><img src="<%= p.primary_image %>" class="product-thumb" style="width:36px;height:36px;"><% } else { %><div class="product-thumb-placeholder" style="width:36px;height:36px;font-size:14px;"><i class="bi bi-gem"></i></div><% } %>
+                    <span class="fw-semibold"><%= p.name %></span>
+                  </div>
+                </td>
+                <td><code><%= p.sku %></code></td>
+                <td><%= p.category_name || '—' %></td>
+                <td>
+                  <span class="badge fs-6 <%= p.stock === 0 ? 'bg-danger' : p.stock <= p.low_stock_threshold ? 'bg-warning text-dark' : 'bg-success' %>">
+                    <%= p.stock %>
+                  </span>
+                </td>
+                <td><%= p.low_stock_threshold %></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary" onclick="openStockModal(<%= p.id %>, '<%= p.name.replace(/'/g,"\\'"  ) %>', <%= p.stock %>)">
+                    <i class="bi bi-pencil-square me-1"></i>Update
+                  </button>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Logs -->
+  <div class="col-xl-4">
+    <div class="card-panel">
+      <div class="panel-header"><h6 class="panel-title"><i class="bi bi-list-check me-2"></i>Recent Logs</h6></div>
+      <div class="panel-body p-0">
+        <% logs.forEach(log => { %>
+        <div class="log-item">
+          <div class="log-icon <%= log.type === 'in' ? 'log-in' : log.type === 'out' ? 'log-out' : 'log-adj' %>">
+            <i class="bi bi-<%= log.type === 'in' ? 'arrow-up' : log.type === 'out' ? 'arrow-down' : 'arrow-left-right' %>"></i>
+          </div>
+          <div class="log-info">
+            <div class="log-product"><%= log.product_name ? log.product_name.substring(0, 25) + '...' : '—' %></div>
+            <div class="log-meta">
+              <span class="badge <%= log.type === 'in' ? 'bg-success' : log.type === 'out' ? 'bg-danger' : 'bg-info' %>"><%= log.type.toUpperCase() %></span>
+              <span class="ms-1 text-muted small"><%= log.previous_stock %> → <%= log.new_stock %></span>
+            </div>
+            <small class="text-muted"><%= moment(log.created_at).fromNow() %></small>
+          </div>
+        </div>
+        <% }) %>
+        <% if (!logs.length) { %><div class="text-center py-4 text-muted">No inventory logs yet</div><% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Update Modal -->
+<div class="modal fade" id="stockModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Update Stock</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="text-muted small mb-3" id="modalProductName"></p>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Current Stock</label>
+          <input type="text" id="currentStock" class="form-control" readonly>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Update Type</label>
+          <select id="stockType" class="form-select">
+            <option value="in">Add Stock (In)</option>
+            <option value="out">Remove Stock (Out)</option>
+            <option value="adjustment">Set Exact Value</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Quantity</label>
+          <input type="number" id="stockQty" class="form-control" min="0" placeholder="Enter quantity">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Notes</label>
+          <input type="text" id="stockNotes" class="form-control" placeholder="Reason for update...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold" onclick="submitStock()"><i class="bi bi-check-lg me-2"></i>Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let activeProductId = null;
+function openStockModal(id, name, stock) {
+  activeProductId = id;
+  document.getElementById('modalProductName').textContent = name;
+  document.getElementById('currentStock').value = stock;
+  document.getElementById('stockQty').value = '';
+  document.getElementById('stockNotes').value = '';
+  new bootstrap.Modal(document.getElementById('stockModal')).show();
+}
+
+async function submitStock() {
+  const qty = document.getElementById('stockQty').value;
+  if (!qty || qty < 0) return showToast('Enter a valid quantity', 'warning');
+  const res = await fetch(`/admin/inventory/${activeProductId}/stock`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ quantity: qty, type: document.getElementById('stockType').value, notes: document.getElementById('stockNotes').value })
+  });
+  const data = await res.json();
+  if (data.success) { showToast(data.message, 'success'); setTimeout(() => location.reload(), 800); }
+  else showToast(data.message, 'danger');
+}
+</script>
+
+<%- include('../../partials/footer') %>
